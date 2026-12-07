@@ -1,0 +1,4 @@
+# Positive control (NOT part of the evaluated configuration): alerts on every GIF response.
+# Used only by `CONTROL=1 bash experiments/12_run_engines.sh <COHORT>` to prove that alerts are
+# mapped to the right objects end to end (expected positives = the GIF objects of the cohort).
+alert http (msg:"HCDS-CONTROL GIF response"; flow:established,to_client; http_header; content:"Content-Type: image/gif",fast_pattern,nocase; sid:9100001; rev:1;)

@@ -1,0 +1,29 @@
+%YAML 1.1
+---
+# Frozen Suricata overrides used for the confirmatory campaign.
+# Loaded on top of the distribution suricata.yaml via:  include: hcds-overrides.yaml
+# The rule set is the frozen ET Open snapshot listed in configs/suricata/RULES.lock
+# (53,000 enabled rules in the manuscript); regenerate it with
+#   suricata-update --no-test --output configs/suricata/rules --suricata-version 8.0.7
+# and record the snapshot date and SHA-256 of suricata.rules in RULES.lock.
+# Rule files are passed on the command line (-S) by experiments/12_run_engines.sh,
+# which concatenates rules/suricata.rules (frozen ET Open) and rules/local.rules.
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+        - files                       # file events (Suricata 8 name for fileinfo)
+app-layer:
+  protocols:
+    http:
+      enabled: yes
+      libhtp:
+        default-config:
+          response-body-limit: 0      # inspect the complete body
+          request-body-limit: 0
+stream:
+  reassembly:
+    depth: 0                          # unlimited reassembly depth

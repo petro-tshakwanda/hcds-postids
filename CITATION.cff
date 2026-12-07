@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software or reproduce these experiments, please cite the article."
+title: "HCD-S Post-IDS reproducibility package"
+version: 2.0.1
+license: MIT
+repository-code: "https://github.com/petro-tshakwanda/hcds-postids"
+authors:
+  - family-names: Mpiana
+    given-names: Fernand
+    affiliation: "École Supérieure d'Informatique Salama (ESIS Salama)"
+  - family-names: Tshakwanda
+    given-names: Petro M.
+    affiliation: "University of New Mexico"
+    email: pmushidi@unm.edu
+  - family-names: Kasereka
+    given-names: Selain
+    affiliation: "Université de Kinshasa"
+  - family-names: Kasoro
+    given-names: Nathanaël
+    affiliation: "Université de Kinshasa"
+preferred-citation:
+  type: article
+  title: "Capacity-Bounded Structural Adjudication of Post-Terminal Appends for Recovering Intrusion Detection False Negatives"
+  authors:
+    - family-names: Mpiana
+      given-names: Fernand
+    - family-names: Tshakwanda
+      given-names: Petro M.
+    - family-names: Kasereka
+      given-names: Selain
+    - family-names: Kasoro
+      given-names: Nathanaël
+  journal: "IEEE Access"
+  year: 2026
+  notes: "Submitted"

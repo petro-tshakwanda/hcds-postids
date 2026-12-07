@@ -1,0 +1,5 @@
+# Pipeline self-test rule (sid 9000001). It is NOT part of the frozen
+# confirmatory rule set; remove it (or keep it disabled) for real campaigns.
+# It fires on the A1 TEXT payload marker inside an HTTP response body and is used only to
+# prove that alert-to-object mapping works end to end.
+#alert http any any -> any any (msg:"HCDS-SELFTEST TEXT payload marker in HTTP body"; flow:established,to_client; file.data; content:"lorem ipsum"; sid:9000001; rev:1;)

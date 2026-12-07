@@ -1,0 +1,2 @@
+# Positive control (NOT part of the evaluated configuration), see configs/snort/control.rules.
+alert http any any -> any any (msg:"HCDS-CONTROL GIF response"; flow:established,to_client; http.content_type; content:"image/gif"; sid:9100001; rev:1;)

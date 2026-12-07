@@ -1,0 +1,11 @@
+# Frozen HCD-S instance used for every confirmatory (CONF) result of the replication campaign.
+# Frozen after the DEV-only design check (results/benign_dev) and before any CONF file was adjudicated.
+frozen_utc: 2026-12-07T06:11:38Z
+hcds_version: 2.0.0
+source_sha256: 988fd035fd51555ddab2de0ef5fa53fdef4ada165c2cbb7239c7276169112ca4
+policy_v1: HCDS-FROZEN-1.0.0 {'policy_id': 'HCDS-FROZEN-1.0.0', 'png_crc_check': True, 'jpeg_motion_google': True, 'jpeg_motion_samsung': True, 'jpeg_motion_deep_bmff': False, 'jpeg_micro_trailer': False, 'jpeg_micro_max': 16, 'jpeg_scan_resync': False, 'gif_pad_null': True, 'gif_pad_space': True, 'gif_pad_crlf': True, 'gif_pad_ws4': True, 'gif_missing_trailer_ok': True, 'gif_truncation_lzw': False, 'webp': False, 'heif': False, 'pdf': False, 'force_unresolved': ''}
+policy_v2: HCDS-2.0.0 {'policy_id': 'HCDS-2.0.0', 'png_crc_check': True, 'jpeg_motion_google': True, 'jpeg_motion_samsung': True, 'jpeg_motion_deep_bmff': True, 'jpeg_micro_trailer': True, 'jpeg_micro_max': 16, 'jpeg_scan_resync': True, 'gif_pad_null': True, 'gif_pad_space': True, 'gif_pad_crlf': True, 'gif_pad_ws4': True, 'gif_missing_trailer_ok': True, 'gif_truncation_lzw': True, 'webp': True, 'heif': True, 'pdf': True, 'force_unresolved': ''}
+dev_design_changes: pdf linearization (/L) rule; jpeg_scan_resync with abstention on residual after corrupt scan
+released_source_sha256: bb8cf2e136945633fc8ea0d6c864d126e6a21e8c75a8a4e8eb9670e02fc8e270
+released_note: the released src/hcds is the frozen v2.0.0 plus three post hoc switches (jpeg_mpf, jpeg_zero_pad, jpeg_micro_d9) that are False under policies v1 and v2 and True only under v21c.
+regression_check: policy v2 decisions of the released code are identical to those of the frozen code on all 165,833 corpus files (0 differences); every cohort result (PAIRED, TRUNC, ADAPT, BG) was produced by the released code.

@@ -1,0 +1,45 @@
+%YAML 1.1
+---
+# Live-cascade overrides (experiments/40_live_cascade.py): AF_PACKET capture, file extraction
+# with SHA-256 naming, EVE alerts/fileinfo/stats, unlimited HTTP body and stream depth.
+af-packet:
+  - interface: default
+    cluster-type: cluster_flow
+    defrag: yes
+    use-mmap: yes
+    ring-size: 20000
+    block-size: 1048576
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+        - files          # file events (event_type "fileinfo"; Suricata 8 logger name "files")
+        - stats:
+            totals: yes
+            threads: no
+  - file-store:                  # stored as <log dir>/filestore/<sha256[0:2]>/<sha256>
+      version: 2
+      enabled: yes
+      dir: filestore
+      force-filestore: yes
+      stream-depth: 0
+      force-hash: [sha256]
+stats:
+  enabled: yes
+  interval: 1
+app-layer:
+  protocols:
+    http:
+      enabled: yes
+      libhtp:
+        default-config:
+          response-body-limit: 0
+          request-body-limit: 0
+stream:
+  memcap: 1gb                    # the defaults (64 MiB / 256 MiB) are exhausted above ~100 Mbps
+  reassembly:                    # with unlimited depth, and flows then lose their HTTP parsing
+    memcap: 2gb
+    depth: 0

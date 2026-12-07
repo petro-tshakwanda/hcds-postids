@@ -1,0 +1,30 @@
+# SHA-256 overlap between carrier sets (0 = disjoint).
+# Cohorts are disjoint by construction (08_sample_cohort.py --exclude-cohorts);
+# every cohort must lie inside role:CONF and share nothing with DEV or STRESS.
+
+      PAIRED & BG                 0
+      PAIRED & TRUNC              0
+      PAIRED & ADAPT              0
+      PAIRED & role:DEV           0
+      PAIRED & role:CONF       6000
+      PAIRED & role:STRESS        0
+          BG & TRUNC              0
+          BG & ADAPT              0
+          BG & role:DEV           0
+          BG & role:CONF      22200
+          BG & role:STRESS        0
+       TRUNC & ADAPT              0
+       TRUNC & role:DEV           0
+       TRUNC & role:CONF       2400
+       TRUNC & role:STRESS        0
+       ADAPT & role:DEV           0
+       ADAPT & role:CONF       1400
+       ADAPT & role:STRESS        0
+    role:DEV & role:CONF          0
+    role:DEV & role:STRESS        0
+   role:CONF & role:STRESS        0
+
+      PAIRED size   6000; outside CONF: 0
+          BG size  22200; outside CONF: 0
+       TRUNC size   2400; outside CONF: 0
+       ADAPT size   1400; outside CONF: 0

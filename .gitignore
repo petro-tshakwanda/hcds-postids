@@ -1,0 +1,8 @@
+data/
+datasets/
+*.pcap
+__pycache__/
+*.egg-info/
+.pytest_cache/
+environment/VERSIONS.txt
+configs/*/rules/*.rules.bak
