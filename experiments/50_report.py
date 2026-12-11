@@ -466,6 +466,171 @@ def capacity_cost():
         mac(f"RSS{tag}", f"{r.rss_max_mib:.1f}")
 
 
+# ----------------------------------------------------------------------------- second wave (v2.1c / v2.2 confirmation)
+W2FMTS = ["JPEG", "PNG", "GIF", "WEBP", "HEIF", "PDF", "TIFF", "MP4"]
+W2POL = [("v2", "v2"), ("v21c", "v2.1c"), ("v22", "v2.2"), ("v221", "v2.2.1\\textsuperscript{c}")]
+
+
+def _adm(x):
+    return int(x.decision.isin(["CLEAN", "LEGITIMATE"]).sum())
+
+
+def w2():
+    bw = {p: pd.read_csv(R / "benign_wave2" / f"{p}.csv") for p, _ in W2POL if (R / "benign_wave2" / f"{p}.csv").exists()}
+    conf = {p: b[b.role == "CONF2"] for p, b in bw.items()}
+    any_b = next(iter(conf.values()))
+    mac("WtwoN", num(len(any_b))); mac("WtwoNsrc", num(any_b.source.nunique()))
+    mac("WtwoNstress", num(int((bw["v22"].role == "STRESS2").sum()))); mac("WtwoNdev", num(int((bw["v22"].role == "DEV2").sum())))
+    idx2 = pd.read_csv(REPO / "manifests" / "corpora" / "index_wave2.csv")
+    mac("WtwoNindex", num(len(idx2))); mac("WtwoNsources", num(idx2.source.nunique()))
+    rows = []
+    for f in W2FMTS + ["ALL"]:
+        cells, n = [], None
+        for p, lab in W2POL[:3]:
+            x = conf[p] if f == "ALL" else conf[p][conf[p].format == f]
+            n = len(x)
+            fp, ab = dec(x, "SUSPICIOUS"), dec(x, "INDETERMINATE")
+            cells += [f"{num(fp)} ({pct(fp, n)})", num(ab)]
+            tag = f"{p}{f.lower()}"
+            mac(f"WtwoFP{tag}", num(fp)); mac(f"WtwoFPR{tag}", pct(fp, n)); mac(f"WtwoFPRCI{tag}", ci(fp, n))
+            mac(f"WtwoAB{tag}", num(ab)); mac(f"WtwoN{f.lower()}", num(n))
+        if n:
+            rows.append(("\\textbf{All}" if f == "ALL" else FMTNAME.get(f, f), num(n), *cells))
+    if "v221" in conf:
+        same = (conf["v221"].set_index("sha256").decision == conf["v22"].set_index("sha256").decision).all()
+        mac("WtwoVtwotwooneSame", "identical" if same else "different")
+    h2, h22 = conf["v2"].set_index("sha256"), conf["v22"].set_index("sha256")
+    fixed = h2[(h2.format == "HEIF") & (h2.decision == "SUSPICIOUS") & (h22.loc[h2.index, "decision"] != "SUSPICIOUS")]
+    mac("WtwoHeifFixPad", num(int((fixed.reason == "HEIF_NONZERO_OR_EXCESS_PADDING_BOX").sum())))
+    mac("WtwoHeifFixMdat", num(int((fixed.reason == "HEIF_EXTRA_MDAT").sum())))
+    mp = h22[(h22.format == "MP4") & (h22.decision == "SUSPICIOUS")]
+    mac("WtwoMpFourFPffc", num(int((mp.source == "w2_ffc").sum())))
+    jp = {p: conf[p][conf[p].format == "JPEG"] for p in conf}
+    red = 1 - dec(jp["v21c"], "SUSPICIOUS") / max(1, dec(jp["v2"], "SUSPICIOUS"))
+    mac("WtwoJpegReduction", f"{100 * red:.0f}")
+    mac("WtwoNcamsrc", num(jp["v2"].source.nunique()))
+    table("tab_wave2", ["Format", "Files", "v2 FP (\\%)", "v2 abst.", "v2.1c FP (\\%)", "v2.1c abst.", "v2.2 FP (\\%)", "v2.2 abst."],
+          rows, "Confirmation on Independent Producers: Second-Wave Held-Out Corpora (CONF2)", "tab:wave2",
+          "@{}lrrrrrrr@{}", wide=True,
+          note="CONF2: files from sources that were used for no design decision of v2, v2.1c or v2.2. v2 and v2.1c "
+               "do not cover TIFF or MP4 and abstain on them. JPEG files are camera and sample images from "
+               f"{num(jp['v2'].source.nunique())} independent repositories.")
+    # ---- PAIRED2
+    rows = []
+    res = {p: pd.read_csv(D / "PAIRED2" / f"hcds_{p}.csv") for p in ("v2", "v22", "v221")}
+    for p, lab in (("v2", "v2"), ("v22", "v2.2"), ("v221", "v2.2.1\\textsuperscript{c}")):
+        for f in ("JPEG", "HEIF", "TIFF", "MP4", "ALL"):
+            x = res[p] if f == "ALL" else res[p][res[p].format == f]
+            m = pair(x)
+            tag = f"{p}{f.lower()}"
+            mac(f"WtwoTPR{tag}", pct(m["tp"], m["n"])); mac(f"WtwoTPRCI{tag}", ci(m["tp"], m["n"]))
+            mac(f"WtwoAA{tag}", num(m["aa"])); mac(f"WtwoFN{tag}", num(m["fn"])); mac(f"WtwoNpair{f.lower()}", num(m["n"]))
+            rows.append((lab, "\\textbf{All}" if f == "ALL" else f, num(m["n"]), f"{pct(m['tp'], m['n'])} [{ci(m['tp'], m['n'])}]",
+                         num(m["fn"]), num(m["aa"]), pct(m["fp"], m["n"]), pct(m["pc"], m["n"])))
+        rows.append("MID")
+    rows = rows[:-1]
+    table("tab_wave2_paired", ["Policy", "Format", "Pairs", "TPR \\% [95\\% CI]", "FN", "Abst.", "FPR \\%", "PCR \\%"], rows,
+          "Paired A1-APPEND Evaluation on Second-Wave Carriers (PAIRED2)", "tab:wave2paired", "@{}llrlrrrr@{}", wide=True,
+          note="\\textsuperscript{c}Post hoc candidate: v2.2 with truncation abstention restricted to registered box "
+               "types, defined after the PAIRED2 results of v2.2 were seen (Section~\\ref{subsec:wave2}).")
+    # ---- ADAPT2
+    names = {"A2_BMFF_ZERO_PAD": "A2 zero-filled \\texttt{free} box code", "A2_TIFF_ZERO_PAD": "A2 TIFF zero-padding code",
+             "A5_SEFD_CODE": "A5 bounded SEF record code", "A5_SEFD_FREE": "A5 SEF record outside the grammar",
+             "A6_BMFF_EXTRA_MDAT": "A6 unreferenced \\texttt{mdat}", "A6_BMFF_DUP_META": "A6 forged second \\texttt{meta}",
+             "A6_BMFF_FORGED_REF": "A6 forged item / track reference", "A8_TRUNC_HEADER": "A8 oversized box header",
+             "A9_TIFF_PRIVATE": "A9 TIFF private tag (in-band)", "A9_TIFF_POINTER": "A9 TIFF dangling pointer"}
+    obs = pd.read_csv(D / "ADAPT2" / "observations.csv")
+    ra = {p: pd.read_csv(D / "ADAPT2" / f"hcds_{p}.csv") for p in ("v22", "v221")}
+    rows = []
+    for cls, nm in names.items():
+        for f in ("HEIF", "MP4", "TIFF"):
+            x = ra["v22"][(ra["v22"].content_type == cls) & (ra["v22"].format == f)]
+            if not len(x):
+                continue
+            y = ra["v221"][(ra["v221"].content_type == cls) & (ra["v221"].format == f)]
+            n = len(x)
+            bits = obs[(obs.content_type == cls)].bits.iloc[0]
+            k = f"{cls.replace('_', '').lower()}{f.lower()}"
+            mac(f"ADtwoadm{k}", pct(_adm(x), n, 1)); mac(f"ADtwoflag{k}", pct(dec(x, "SUSPICIOUS"), n, 1))
+            mac(f"ADtwoabs{k}", pct(dec(x, "INDETERMINATE"), n, 1))
+            mac(f"BITStwo{cls.replace('_', '').lower()}", f"{bits:.1f}")
+            rows.append((nm, f, num(n), f"{bits:.0f}", pct(_adm(x), n, 1), pct(dec(x, "INDETERMINATE"), n, 1),
+                         pct(dec(x, "SUSPICIOUS"), n, 1), pct(_adm(y), n, 1), pct(dec(y, "INDETERMINATE"), n, 1),
+                         pct(dec(y, "SUSPICIOUS"), n, 1)))
+    mac("ADtwoN", num(len(ra["v22"])))
+    table("tab_adaptive2", ["Attack class", "Fmt.", "n", "Bits", "v2.2 adm.", "abst.", "flag.", "v2.2.1 adm.", "abst.", "flag."], rows,
+          "Adaptive Adversaries Against Policy v2.2 (ADAPT2 Cohort): Outcome Shares (\\%)", "tab:adaptive2",
+          "@{}llrrrrrrrr@{}", wide=True,
+          note="Bits: information each object carries as constructed (A2, A5 code: the bounded grammar; others: "
+               "the 256-bit secret). A6 forged references and A9 private tags are structurally complete forgeries "
+               "that place the payload in data the file itself declares (out of the post-terminal scope, like A3 and A7).")
+    cw = D / "PAIRED2" / "stats" / "cost_hcds_wave2.csv"
+    if cw.exists():
+        r = pd.read_csv(cw).iloc[0]
+        mac("CostWtwoPfifty", f"{r.P50_ms:.3f}"); mac("CostWtwoPnn", f"{r.P99_ms:.1f}"); mac("CostWtwoTHR", num(r.throughput_obj_s))
+    # ---- design check (DEV2)
+    dv = bw["v22"][bw["v22"].role == "DEV2"]          # same frozen code as results/design_v22/dev2_v22.csv
+    for f in ("TIFF", "MP4", "HEIF"):
+        x = dv[dv.format == f]
+        mac(f"DevtwoN{f.lower()}", num(len(x))); mac(f"DevtwoFP{f.lower()}", num(dec(x, "SUSPICIOUS")))
+    # ---- wave-1 effect of v2.2
+    w1 = R / "benign" / "v22.csv"
+    if w1.exists():
+        b = pd.read_csv(w1); c = b[b.role == "CONF"]
+        mac("WoneFPvtwotwo", num(dec(c, "SUSPICIOUS"))); mac("WoneFPRvtwotwo", pct(dec(c, "SUSPICIOUS"), len(c), 3))
+        h = c[c.format == "HEIF"]; mac("WoneFPheifvtwotwo", num(dec(h, "SUSPICIOUS")))
+    # ---- capacity table of every admitted grammar
+    cap = pd.read_csv(R / "capacity.csv").set_index("L_bytes")
+    rows = []
+    for g, lab, pol in (("JPEG_micro", "JPEG micro-trailer $\\mathcal M_{16}$", "v2"), ("GIF", "GIF padding $\\mathcal P_{\\mathrm{GIF}}$", "v1, v2"),
+                        ("PDF", "PDF padding", "v2"), ("HEIF_padding", "ISO-BMFF zero padding boxes ($\\le 2$)", "v2"),
+                        ("JPEG_zero", "JPEG zero padding", "v2.1c"), ("TIFF_zero", "TIFF zero padding", "v2.2"),
+                        ("BMFF_zero_tail", "ISO-BMFF zero tail ($<8$ bytes)", "v2.2"), ("NHW_tag", "Nokia \\texttt{NHW\\_dddd} box", "v2.2"),
+                        ("SEFD", "Samsung SEF records (\\texttt{sefd})", "v2.2"), ("GPAC_tag", "GPAC producer tag", "v2.2")):
+        rows.append((lab, pol, f"{cap.loc[1024, g + '_bits']:.1f}", f"{cap.loc[1 << 20, g + '_bits']:.1f}", f"{cap.loc[1 << 30, g + '_bits']:.1f}"))
+        mac(f"CAP{g.replace('_', '')}MiB", f"{cap.loc[1 << 20, g + '_bits']:.1f}")
+    table("tab_capacity", ["Admitted grammar", "Policy", "1 KiB", "1 MiB", "1 GiB"], rows,
+          "Capacity $C_L$ (bits) of Every Admitted Residual Grammar, by Maximum Residual Length $L$", "tab:capacity",
+          "@{}llrrr@{}",
+          note="An unconstrained suffix of length $L$ carries $8L$ bits ($8.4\\times10^6$ at 1~MiB). Certified "
+               "containers (Motion Photo video, PDF incremental updates, referenced ISO-BMFF items, TIFF tag values) "
+               "are not capacity-bounded and are listed in Section~\\ref{sec:security}.")
+
+
+# ----------------------------------------------------------------------------- E8 encrypted transport
+def tls():
+    T = D / "PAIRED" / "tls"
+    sm = json.loads((T / "summary.json").read_text())
+    eng = sm["engines_on_tls"]
+    for k, v in eng.items():
+        mac("TLS" + k.replace("_", ""), num(v))
+    mac("TLSobjects", num(sm["objects"])); mac("TLScarriers", num(sm["carriers"]))
+    obs = pd.read_csv(T / "objects_proxy_hcds.csv").set_index("obs_id")
+    off = pd.read_csv(D / "PAIRED" / "hcds_v2.csv").set_index("obs_id")
+    agree = (obs.hcds == off.loc[obs.index, "decision"]).mean()
+    mac("TLSagree", f"{100 * agree:.2f}")
+    ad = pd.read_csv(T / "hcds_addon_observe.csv")
+    mac("TLSadjPfifty", f"{ad.adjudication_ms.median():.3f}"); mac("TLSadjPnn", f"{ad.adjudication_ms.quantile(0.99):.2f}")
+    blk = pd.read_csv(T / "objects_proxy_block.csv").set_index("obs_id")
+    lab = off.loc[blk.index]
+    att = lab.label == 1
+    mac("TLSblockedAtt", num(int((blk.status[att] == 403).sum()))); mac("TLSnAtt", num(int(att.sum())))
+    mac("TLSblockedBen", num(int((blk.status[~att] == 403).sum()))); mac("TLSnBen", num(int((~att).sum())))
+    rows = []
+    names = {"direct": "Direct TLS (no proxy)", "proxy": "Decrypting proxy", "proxy_hcds": "Proxy + HCD-S (observe)",
+             "proxy_block": "Proxy + HCD-S (block)"}
+    for c, nm in names.items():
+        s = sm[c]
+        rows.append((nm, num(s["n"]), f"{s['p50_ms']:.2f}", f"{s['p95_ms']:.2f}", f"{s['p99_ms']:.2f}", num(s["intact"]), num(s["status_403"])))
+        mac(f"TLS{c.replace('_', '')}Pfifty", f"{s['p50_ms']:.2f}"); mac(f"TLS{c.replace('_', '')}Pnn", f"{s['p99_ms']:.2f}")
+    table("tab_tls", ["Condition", "Objects", "P50 ms", "P95 ms", "P99 ms", "Intact", "Blocked"], rows,
+          "Encrypted Transport: HTTPS Downloads of a PAIRED Panel With and Without a Decrypting Proxy", "tab:tls",
+          "@{}lrrrrrr@{}",
+          note="Client-side time per object (request to last byte) over TLS~1.3 on the loopback interface, one "
+               "persistent connection. Intact: body identical to the original (SHA-256). Blocked: responses replaced "
+               "by 403 because HCD-S decided \\textsf{Suspicious}.")
+
+
 def write_macros():
     lines = ["% Generated by experiments/50_report.py -- do not edit by hand."]
     for k, v in sorted(macros.items()):
@@ -478,13 +643,14 @@ def write_macros():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(REPO.parent / "manuscript"))
-    ap.add_argument("--parts", nargs="*", default=["e1", "e2", "e3", "e4", "e5", "e6", "e7", "cap"])
+    ap.add_argument("--out", default=str(REPO / "paper"))
+    ap.add_argument("--parts", nargs="*", default=["e1", "e2", "e3", "e4", "e5", "e6", "e7", "cap", "w2", "tls"])
     a = ap.parse_args()
     OUT = Path(a.out)
     (OUT / "tables").mkdir(parents=True, exist_ok=True)
-    parts = {"e1": e1, "e2": e2, "e3": e3, "e4": e4, "e5": e5, "e6": e6, "e7": e7, "cap": capacity_cost}
-    need = {"e3": D / "PAIRED" / "composed.csv", "e7": D / "PAIRED" / "stats" / "cost_hcds_native.csv"}
+    parts = {"e1": e1, "e2": e2, "e3": e3, "e4": e4, "e5": e5, "e6": e6, "e7": e7, "cap": capacity_cost, "w2": w2, "tls": tls}
+    need = {"e3": D / "PAIRED" / "composed.csv", "e7": D / "PAIRED" / "stats" / "cost_hcds_native.csv",
+            "w2": D / "ADAPT2" / "hcds_v221.csv", "tls": D / "PAIRED" / "tls" / "summary.json"}
     for p in a.parts:
         if p in need and not need[p].exists():
             print(f"part {p} skipped: {need[p]} not found"); continue

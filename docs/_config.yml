@@ -1,0 +1,6 @@
+title: "Capacity-Bounded Structural Adjudication of Post-Terminal Appends"
+description: "HCD-S Post-IDS: paper page, code and reproduction package (IEEE Access, submitted)"
+theme: jekyll-theme-cayman
+show_downloads: false
+markdown: kramdown
+exclude: [REPRODUCE.md, GITHUB_PUBLISHING.md, AUTHOR_CHECKLIST.md, EXPECTED_RESULTS.md, DATASETS.md, RELEASE_NOTES_v2.2.0.md]

@@ -10,8 +10,9 @@ from pathlib import Path
 ROOT = Path(os.environ.get("HCDS_DATA", Path(__file__).resolve().parents[1] / "data"))
 SEED = int(os.environ.get("HCDS_SEED", "20260513"))
 
-FORMATS = ["JPEG", "PNG", "GIF", "WEBP", "HEIF", "PDF"]
-EXT = {"JPEG": ".jpg", "PNG": ".png", "GIF": ".gif", "WEBP": ".webp", "HEIF": ".heif", "PDF": ".pdf"}
+FORMATS = ["JPEG", "PNG", "GIF", "WEBP", "HEIF", "PDF", "TIFF", "MP4"]   # TIFF, MP4: policy v2.2 (wave 2)
+EXT = {"JPEG": ".jpg", "PNG": ".png", "GIF": ".gif", "WEBP": ".webp", "HEIF": ".heif", "PDF": ".pdf",
+       "TIFF": ".tif", "MP4": ".mp4"}
 RAW = ROOT / "raw"
 RESULTS = Path(os.environ.get("HCDS_RESULTS", Path(__file__).resolve().parents[1] / "results"))
 INDEX = Path(__file__).resolve().parents[1] / "manifests" / "corpora" / "index.csv"

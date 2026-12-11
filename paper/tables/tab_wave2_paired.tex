@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\centering
+\caption{Paired A1-APPEND Evaluation on Second-Wave Carriers (PAIRED2)}
+\label{tab:wave2paired}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrlrrrr@{}}
+\toprule
+Policy & Format & Pairs & TPR \% [95\% CI] & FN & Abst. & FPR \% & PCR \% \\
+\midrule
+v2 & JPEG & 210 & 92.38 [87.92--95.58] & 0 & 16 & 11.43 & 80.95 \\
+v2 & HEIF & 44 & 97.73 [87.98--99.94] & 1 & 0 & 43.18 & 54.55 \\
+v2 & TIFF & 443 & 0.00 [0.00--0.83] & 0 & 443 & 0.00 & 0.00 \\
+v2 & MP4 & 471 & 0.00 [0.00--0.78] & 0 & 471 & 0.00 & 0.00 \\
+v2 & \textbf{All} & 1{,}168 & 20.29 [18.02--22.71] & 1 & 930 & 3.68 & 16.61 \\
+\midrule
+v2.2 & JPEG & 210 & 92.38 [87.92--95.58] & 0 & 16 & 2.86 & 89.52 \\
+v2.2 & HEIF & 44 & 34.09 [20.49--49.92] & 0 & 29 & 2.27 & 29.55 \\
+v2.2 & TIFF & 443 & 94.13 [91.52--96.13] & 0 & 26 & 0.23 & 93.91 \\
+v2.2 & MP4 & 471 & 35.88 [31.54--40.40] & 0 & 302 & 2.97 & 34.61 \\
+v2.2 & \textbf{All} & 1{,}168 & 68.07 [65.31--70.73] & 0 & 373 & 1.88 & 66.78 \\
+\midrule
+v2.2.1\textsuperscript{c} & JPEG & 210 & 92.38 [87.92--95.58] & 0 & 16 & 2.86 & 89.52 \\
+v2.2.1\textsuperscript{c} & HEIF & 44 & 100.00 [91.96--100.00] & 0 & 0 & 2.27 & 95.45 \\
+v2.2.1\textsuperscript{c} & TIFF & 443 & 94.13 [91.52--96.13] & 0 & 26 & 0.23 & 93.91 \\
+v2.2.1\textsuperscript{c} & MP4 & 471 & 98.73 [97.25--99.53] & 0 & 6 & 2.97 & 94.69 \\
+v2.2.1\textsuperscript{c} & \textbf{All} & 1{,}168 & 95.89 [94.59--96.95] & 0 & 48 & 1.88 & 93.49 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\textwidth}{\raggedright \textsuperscript{c}Post hoc candidate: v2.2 with truncation abstention restricted to registered box types, defined after the PAIRED2 results of v2.2 were seen (Section~\ref{subsec:wave2}).}
+\end{table*}

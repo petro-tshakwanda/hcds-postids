@@ -1,0 +1,49 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\definecolor{postPrimary}{HTML}{DCEAF7}
+\definecolor{postPositive}{HTML}{DFF2E1}
+\definecolor{postResidual}{HTML}{FCE8D5}
+\definecolor{postLayer}{HTML}{EEE5F7}
+\definecolor{postFinal}{HTML}{E9ECEF}
+\definecolor{postBorder}{HTML}{30343B}
+\definecolor{postCluster}{HTML}{6C5B7B}
+\begin{document}
+\begin{tikzpicture}[x=0.74cm,y=0.70cm,>=Latex,line width=0.6pt,font=\scriptsize,
+common/.style={draw=postBorder,rounded corners=1.5pt,align=center,inner sep=2.2pt,minimum height=0.68cm},
+input/.style={common,fill=white,text width=4.6cm},
+primary/.style={common,fill=postPrimary,text width=5.3cm,font=\scriptsize\bfseries},
+positive/.style={common,fill=postPositive,text width=2.6cm},
+residual/.style={common,fill=postResidual,text width=2.6cm},
+postbox/.style={common,fill=postLayer,text width=2.7cm},
+finalbox/.style={common,fill=postFinal,text width=4.8cm,font=\scriptsize\bfseries},
+flow/.style={->,draw=postBorder}]
+\node[input] (in) at (5,17) {Transferred object / traffic};
+\node[primary] (d0) at (5,15.6) {Primary detector $D_0$\\ network or file modality};
+\node[positive] (nat) at (2.35,13.7) {Native detection $D_0(x)=1$};
+\node[residual] (res) at (7.65,13.7) {Non-positive residual $D_0(x)\neq1$};
+\draw[draw=postCluster,dashed,rounded corners=2pt] (5.4,5.0) rectangle (9.9,12.65);
+\node[text=postCluster,font=\scriptsize\bfseries,fill=white,inner sep=1.2pt] at (7.65,12.65) {Post-IDS layer};
+\node[postbox] (file) at (7.65,11.5) {Reconstructed file\\ (file-level modality)};
+\node[postbox] (ev) at (7.65,9.9) {Persistent evidence $T_f(x),\Delta_f(x)$};
+\node[postbox] (h) at (7.65,8.3) {Adjudicator $D_H$\\ deterministic, frozen};
+\node[postbox] (hs) at (7.65,6.4) {$H_S(x)\in\{0,1,\bot\}$\\ not susp. / susp. / abstain};
+\node[finalbox] (fin) at (5,3.4) {Post-IDS decision $D_{\mathrm{Post}}(x)$};
+\draw[flow] (in) -- (d0);
+\draw (d0.south) -- ++(0,-0.5) coordinate (sp);
+\draw (2.35,14.6) -- (7.65,14.6);
+\draw[flow] (2.35,14.6) -- (nat.north);
+\draw[flow] (7.65,14.6) -- (res.north);
+\draw[flow,dashed] (res) -- (file);
+\draw[flow] (file) -- (ev);
+\draw[flow] (ev) -- (h);
+\draw[flow] (h) -- (hs);
+\draw (nat.south) -- (2.35,4.4) -- (4.2,4.4);
+\draw[flow] (4.2,4.4) -- (4.2,3.88);
+\draw (hs.south) -- (7.65,4.4) -- (5.8,4.4);
+\draw[flow] (5.8,4.4) -- (5.8,3.88);
+\node[align=left,font=\scriptsize] at (2.2,9.4) {absorbing: native\\ positives are never\\ revoked};
+\end{tikzpicture}
+\end{document}

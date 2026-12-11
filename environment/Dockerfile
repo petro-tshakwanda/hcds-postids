@@ -28,6 +28,8 @@ COPY environment/install/30_zeek.sh /opt/install/
 RUN JOBS=${JOBS:-$(nproc)} /opt/install/30_zeek.sh
 COPY environment/install/70_rules.sh /opt/install/
 RUN RULESET=${RULESET} /opt/install/70_rules.sh
+COPY environment/install/80_extras.sh /opt/install/
+RUN /opt/install/80_extras.sh
 COPY environment/requirements.txt /tmp/requirements.txt
 RUN python3 -m venv /opt/venv && pip install --no-cache-dir -r /tmp/requirements.txt
 COPY . /work

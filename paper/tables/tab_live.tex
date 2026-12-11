@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\caption{Live Conditional Cascade: Suricata File Reconstruction, Hold-Down, Scheduling and HCD-S (PAIRED, 12{,}000 Objects)}
+\label{tab:live}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrrr@{}}
+\toprule
+Policy & Alert rule & Mbps & Files & HCD-S runs & HCD-S P50 ms & Queue P99 ms & E2E P50 ms & E2E P99 ms & Worker CPU s & Agree \% & Drops \\
+\midrule
+P3 & gif & 50 & 12{,}000/12{,}000 & 12{,}000 & 0.13 & 5.1 & 60.3 & 67.7 & 4.3 & 100.00 & 0 \\
+P3 & gif & 200 & 12{,}000/12{,}000 & 12{,}000 & 0.10 & 5.8 & 60.7 & 68.2 & 3.6 & 100.00 & 0 \\
+P3 & gif & 500 & 12{,}000/12{,}000 & 12{,}000 & 0.07 & 5756.3 & 67.4 & 5881.6 & 3.0 & 100.00 & 0 \\
+P3 & gif & 500 (2) & 12{,}000/12{,}000 & 12{,}000 & 0.07 & 13.4 & 62.9 & 80.7 & 3.0 & 100.00 & 0 \\
+P3 & gif & 500 (3) & 12{,}000/12{,}000 & 12{,}000 & 0.09 & 4984.5 & 67.2 & 6015.3 & 3.1 & 100.00 & 0 \\
+P5 & gif & 50 & 12{,}000/12{,}000 & 8{,}800 & 0.17 & 4.9 & 59.6 & 66.5 & 3.9 & 100.00 & 0 \\
+P5 & gif & 200 & 12{,}000/12{,}000 & 8{,}800 & 0.14 & 6.5 & 60.7 & 68.9 & 3.5 & 100.00 & 0 \\
+P5 & gif & 500 & 12{,}000/12{,}000 & 8{,}800 & 0.12 & 11.8 & 62.4 & 83.1 & 3.2 & 100.00 & 0 \\
+P5 & gif & 500 (2) & 12{,}000/12{,}000 & 8{,}800 & 0.10 & 10.4 & 62.3 & 78.5 & 2.8 & 100.00 & 0 \\
+P5 & gif & 500 (3) & 12{,}000/12{,}000 & 8{,}800 & 0.11 & 15.0 & 62.5 & 102.1 & 2.9 & 100.00 & 0 \\
+P5 & none & 200 & 12{,}000/12{,}000 & 12{,}000 & 0.10 & 8.7 & 61.3 & 78.6 & 3.7 & 100.00 & 0 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\textwidth}{\raggedright Mbps: replay rate (repetition). Files: reconstructed by Suricata / objects transferred. E2E: from file completion in Suricata to the final decision, including the 50\,ms hold-down for a native alert. Alert rule \emph{gif}: a controlled rule that alerts on every GIF response. Agree: live HCD-S decisions identical to the offline decisions on the same object. Drops: kernel packet drops reported by Suricata.}
+\end{table*}

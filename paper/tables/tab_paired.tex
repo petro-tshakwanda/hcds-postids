@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\caption{Paired A1-APPEND Evaluation (PAIRED Cohort, 16 Content-Size Strata per Format)}
+\label{tab:paired}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrlrrrrrr@{}}
+\toprule
+Policy & Format & Pairs & TPR \% [95\% CI] & FN & Abst.\textsuperscript{a} & FPR \% & Ben. err. \% & PCR \% & Cov. \% \\
+\midrule
+v1 & JPEG & 1{,}600 & 98.62 [97.93--99.14] & 0 & 22 & 0.81 & 2.25 & 97.75 & 98.59 \\
+v1 & PNG & 1{,}600 & 97.94 [97.12--98.58] & 0 & 33 & 0.12 & 2.19 & 97.81 & 97.94 \\
+v1 & GIF & 1{,}600 & 99.25 [98.69--99.61] & 0 & 12 & 0.00 & 0.69 & 99.25 & 99.28 \\
+v1 & WebP & 400 & 0.00 [0.00--0.92] & 0 & 400 & 0.00 & 100.00 & 0.00 & 0.00 \\
+v1 & HEIF & 400 & 0.00 [0.00--0.92] & 0 & 400 & 0.00 & 100.00 & 0.00 & 0.00 \\
+v1 & PDF & 400 & 0.00 [0.00--0.92] & 0 & 400 & 0.00 & 100.00 & 0.00 & 0.00 \\
+v1 & \textbf{All} & 6{,}000 & 78.88 [77.83--79.91] & 0 & 1{,}267 & 0.25 & 21.37 & 78.62 & 78.88 \\
+\midrule
+v2 & JPEG & 1{,}600 & 98.62 [97.93--99.14] & 0 & 22 & 0.81 & 2.25 & 97.75 & 98.59 \\
+v2 & PNG & 1{,}600 & 97.94 [97.12--98.58] & 0 & 33 & 0.12 & 2.19 & 97.81 & 97.94 \\
+v2 & GIF & 1{,}600 & 99.25 [98.69--99.61] & 0 & 12 & 0.00 & 0.56 & 99.25 & 99.34 \\
+v2 & WebP & 400 & 98.00 [96.10--99.13] & 0 & 8 & 0.00 & 2.00 & 98.00 & 98.00 \\
+v2 & HEIF & 400 & 100.00 [99.08--100.00] & 0 & 0 & 0.75 & 0.75 & 99.25 & 100.00 \\
+v2 & PDF & 400 & 100.00 [99.08--100.00] & 0 & 0 & 0.00 & 0.00 & 100.00 & 100.00 \\
+v2 & \textbf{All} & 6{,}000 & 98.75 [98.44--99.02] & 0 & 75 & 0.30 & 1.52 & 98.43 & 98.77 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\textwidth}{\raggedright \textsuperscript{a}Attack objects on which the policy abstained. FN: attack objects explicitly decided \textsf{Clean} or \textsf{Legitimate}. Ben. err.: benign carriers not decided \textsf{Clean}/\textsf{Legitimate} (FP or abstention). PCR: pair-correct rate. Cov.: decision coverage.}
+\end{table*}

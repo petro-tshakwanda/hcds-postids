@@ -6,3 +6,20 @@ __pycache__/
 .pytest_cache/
 environment/VERSIONS.txt
 configs/*/rules/*.rules.bak
+# IEEE Access template files (not redistributed; see paper/README.md)
+paper/*.cls
+paper/*.bst
+paper/*.sty
+paper/*.fd
+paper/*.map
+paper/*.pfb
+paper/*.tfm
+paper/logo.png
+paper/notaglinelogo.png
+paper/bullet.png
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/main.pdf

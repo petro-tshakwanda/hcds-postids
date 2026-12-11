@@ -41,6 +41,17 @@ class Policy:
     jpeg_mpf: bool = False                     # CIPA DC-007 Multi-Picture Format declared images
     jpeg_zero_pad: bool = False                # 0x00^n after EOI, any n (capacity log2 L)
     jpeg_micro_d9: bool = False                # add 0xD9 to the micro-trailer byte set
+    # ---- policy v2.2 (OFF in v1, v2, v2.1c): designed before the second-wave corpora were adjudicated
+    bmff_ref_coverage: bool = False            # ISO-BMFF: an mdat/idat box is part of the file iff every byte not
+                                               #   referenced by iloc extents or track/fragment samples is zero
+    bmff_truncation_abstain: bool = False      # ISO-BMFF: a last box whose declared size exceeds the file -> abstain
+    bmff_xmp_uuid: bool = False                # ISO-BMFF: admit a top-level XMP 'uuid' box (in-band metadata)
+    heif_sefd: bool = False                    # HEIF: admit a Samsung 'sefd' box holding only bounded SEF records
+    # ---- post hoc candidate v2.2.1 (OFF in v2.2): found on PAIRED2 attacks after the v2.2 freeze
+    bmff_truncation_known_types: bool = False  # abstain on an oversized last box only if its type is a
+                                               #   registered top-level 4CC (not any printable 4 bytes)
+    tiff: bool = False                         # TIFF / TIFF-based raw branch (reference-coverage boundary)
+    mp4: bool = False                          # MP4 / MOV / 3GP branch (reference-coverage boundary)
     # ---- abstention handling (ablation only; the policy itself never forces)
     force_unresolved: str = ""                 # "" (abstain), "SUSPICIOUS" or "CLEAN"
 
@@ -56,11 +67,14 @@ V2 = Policy()
 V1 = replace(V2, policy_id="HCDS-FROZEN-1.0.0", jpeg_motion_deep_bmff=False, jpeg_micro_trailer=False,
              jpeg_scan_resync=False, gif_truncation_lzw=False, webp=False, heif=False, pdf=False)
 V21C = replace(V2, policy_id="HCDS-2.1-candidate", jpeg_mpf=True, jpeg_zero_pad=True, jpeg_micro_d9=True)
-POLICIES = {"v1": V1, "v2": V2, "v21c": V21C}
+V22 = replace(V21C, policy_id="HCDS-2.2.0", bmff_ref_coverage=True, bmff_truncation_abstain=True,
+              bmff_xmp_uuid=True, heif_sefd=True, tiff=True, mp4=True)
+V221 = replace(V22, policy_id="HCDS-2.2.1-candidate", bmff_truncation_known_types=True)
+POLICIES = {"v1": V1, "v2": V2, "v21c": V21C, "v22": V22, "v221": V221}
 
 
 def get(name: str) -> Policy:
-    """`v1`, `v2`, or `v2-no:<rule>[,<rule>...]` / `v1-no:<rule>` for ablations,
+    """`v1`, `v2`, `v21c`, `v22`, or `v2-no:<rule>[,<rule>...]` / `v1-no:<rule>` for ablations,
     or `v2-force:SUSPICIOUS|CLEAN` for the abstention ablation."""
     if name in POLICIES:
         return POLICIES[name]

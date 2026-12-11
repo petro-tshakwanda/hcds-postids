@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\caption{Benign Behavior on the Held-Out (CONF) Corpora}
+\label{tab:benign}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrlrr@{}}
+\toprule
+Policy & Format & Files & FP & FPR \% [95\% CI] & Abst. & Abst. \% \\
+\midrule
+v1 & JPEG & 13{,}844 & 116 & 0.838 [0.693--1.004] & 65 & 0.47 \\
+v1 & PNG & 79{,}886 & 7 & 0.009 [0.004--0.018] & 176 & 0.22 \\
+v1 & GIF & 35{,}694 & 0 & 0.000 [0.000--0.010] & 11 & 0.03 \\
+v1 & WebP & 1{,}042 & 0 & 0.000 [0.000--0.353] & 1{,}042 & 100.00 \\
+v1 & HEIF & 1{,}215 & 0 & 0.000 [0.000--0.303] & 1{,}215 & 100.00 \\
+v1 & PDF & 4{,}771 & 0 & 0.000 [0.000--0.077] & 4{,}771 & 100.00 \\
+v1 & \textbf{All} & 136{,}452 & 123 & 0.090 [0.075--0.108] & 7{,}280 & 5.34 \\
+\midrule
+v2 & JPEG & 13{,}844 & 115 & 0.831 [0.686--0.996] & 64 & 0.46 \\
+v2 & PNG & 79{,}886 & 7 & 0.009 [0.004--0.018] & 176 & 0.22 \\
+v2 & GIF & 35{,}694 & 0 & 0.000 [0.000--0.010] & 9 & 0.03 \\
+v2 & WebP & 1{,}042 & 0 & 0.000 [0.000--0.353] & 8 & 0.77 \\
+v2 & HEIF & 1{,}215 & 3 & 0.247 [0.051--0.720] & 0 & 0.00 \\
+v2 & PDF & 4{,}771 & 0 & 0.000 [0.000--0.077] & 5 & 0.10 \\
+v2 & \textbf{All} & 136{,}452 & 125 & 0.092 [0.076--0.109] & 262 & 0.19 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\columnwidth}{\raggedright FP: \textsf{Suspicious} decisions on benign files. Abst.: \textsf{Indeterminate}. Policy v1 does not identify WebP, HEIF or PDF and abstains on them by construction.}
+\end{table}

@@ -9,6 +9,14 @@ Closed forms are verified by exhaustive enumeration against the frozen validator
   JPEG (v2)    : b^n (b in {00,0A,0D,20,FF}, n<=16), (CRLF)^n (2n<=16)   -> 88 (any L >= 16)
   HEIF (v2)    : at most two zero-filled top-level free/skip boxes        -> <= 16((L/8)^2 + L/8 + 1)
                  (sizes of the two boxes, times at most 16 placements among <= 4 top-level slots)
+Policy v2.2 adds (counted the same way):
+  JPEG zero padding (v2.1c/v2.2) : 0x00^n                               -> L
+  TIFF (v2.2)  : 0x00^n after the last referenced byte                  -> L
+  ISO-BMFF (v2.2): zero tail shorter than a box header                  -> 7
+  Samsung 'sefd' (v2.2): versions x orders x (1 + 10^13)(1 + 10^3)      -> 28 * 2 * (10^13+1)(10^3+1)
+  GPAC producer tag (v2.2, inside one free box): see gpac_count()       (string; trailing zeros add log2 L)
+  Nokia 'NHW_dddd' media box (v2.2)  : 10^4
+Unreferenced zero bytes inside media data carry no information beyond their count (log2 L per box).
 Output: results/capacity.csv
 """
 import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))  # noqa: E702
@@ -45,6 +53,18 @@ def heif_bound(L):
     return 16 * (m * m + m + 1)
 
 
+def sefd_count():
+    from hcds import sef
+    return len(sef.VERSIONS) * 2 * (10 ** 13 + 1) * (10 ** 3 + 1)
+
+
+def gpac_count():
+    num12 = 10 + 100                                   # \d{1,2}
+    version = num12 * num12 * (1 + num12) * 2 * (1 + sum(10 ** k for k in range(1, 6))) \
+        * (1 + sum(16 ** k for k in range(7, 11))) * (1 + sum(52 ** k for k in range(1, 9)))
+    return 2 * (1 + version)                           # 'with'/'by', optional version
+
+
 def brute(validator, L, alphabet):
     n = 0
     for k in range(1, L + 1):
@@ -70,7 +90,10 @@ for name, (val, closed) in checks.items():
 rows = []
 for L in (16, 1024, 65536, 1 << 20, 1 << 30):
     row = {"L_bytes": L, "unconstrained_bits": 8 * L}
-    for name, f in (("GIF", gif_closed), ("PDF", pdf_closed), ("JPEG_micro", jpeg_closed), ("HEIF_padding", heif_bound)):
+    for name, f in (("GIF", gif_closed), ("PDF", pdf_closed), ("JPEG_micro", jpeg_closed), ("HEIF_padding", heif_bound),
+                    ("JPEG_zero", lambda L: L), ("TIFF_zero", lambda L: L), ("BMFF_zero_tail", lambda L: 7),
+                    ("SEFD", lambda L: sefd_count()), ("GPAC_tag", lambda L: gpac_count() * L),
+                    ("NHW_tag", lambda L: 10 ** 4)):
         n = f(L)
         row[f"{name}_count"] = n
         row[f"{name}_bits"] = round(math.log2(n), 2)

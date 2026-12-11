@@ -1,4 +1,4 @@
-# Environment of the campaign reported in the article (container hcds-postids:2.0, RULESET=bundled).
+# Environment of the campaign reported in the article (container hcds-postids:2.0, then 2.2 for the second wave and TLS; RULESET=bundled).
 # Engine and HCD-S runs used this image; host: cloud VM, 2 vCPU, 7.8 GiB (the CPU clock was 2.1 GHz for the
 # HCD-S cost benchmark and 2.3 GHz after a host restart, for the engine, tool and live-cascade runs).
 ## build (from /opt/hcds/BUILD_VERSIONS.txt)
@@ -39,3 +39,11 @@ frozen_utc: 2026-12-07T07:22:56Z
 clamav_db: none (bundled mode: ClamAV has no signatures and is excluded from analyses)
 snort3-community.rules: enabled_rules=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 suricata.rules: enabled_rules=433 sha256=58a6e666ef9feae1f6533f6bdacb6b7ece3cd38c788e630cdd58ea8c24b26587
+## extras added in hcds-postids:2.2 (environment/install/80_extras.sh; second wave and TLS)
+hcds: hcds 2.2.0
+ffmpeg: 6.1.1-3ubuntu5
+libtiff-tools: 4.5.1
+mitmproxy: 12.3.1 (venv /opt/venv-proxy)
+openssl: 3.0.13
+tcpdump: 4.99.4
+curl: 8.5.0

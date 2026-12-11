@@ -16,13 +16,16 @@
 #   engines    Snort 3, Suricata, Zeek, ClamAV on PAIRED, BG, TRUNC (+ positive control) ~10 min-4 h
 #   baselines  ExifTool / Binwalk / pngcheck / Gifsicle comparators on a PAIRED panel ~30 min
 #   live       live conditional cascade over a veth pair (needs NET_ADMIN, NET_RAW)   ~40 min
+#   wave2      second-wave corpora, freeze check, v2/v2.1c/v2.2/v2.2.1 confirmation,     ~30 min
+#              PAIRED2 and ADAPT2 cohorts and the v2.2 cost benchmark (E1b, E2b, E6b)
+#   tls        HTTPS transfers, Suricata/Zeek on TLS, decrypting proxy with HCD-S (E8)   ~10 min
 #   report     every table, figure and number of the article (manuscript/)            <1 min
 #   locks      write (or with VERIFY=1 check) the SHA-256 locks of every object       ~5 min
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export HCDS_DATA="${HCDS_DATA:-/data}" HCDS_RESULTS="${HCDS_RESULTS:-$PWD/results}"
 E=experiments
-STAGES=("$@"); [[ ${#STAGES[@]} -eq 0 ]] && STAGES=(corpora index e1 cohorts hcds e4 cap cost pcaps engines baselines live report locks)
+STAGES=("$@"); [[ ${#STAGES[@]} -eq 0 ]] && STAGES=(corpora index e1 cohorts hcds e4 cap cost pcaps engines baselines live wave2 tls report locks)
 log() { printf '\n==== [%s] %s\n' "$(date -u +%H:%M:%S)" "$*"; }
 
 for S in "${STAGES[@]}"; do case "$S" in
@@ -70,8 +73,22 @@ live)     log "E7 live cascade"
             python3 $E/40_live_cascade.py --cohort PAIRED --policy $P --mbps $MB --workers 2 --alert-rule gif
           done; done
           python3 $E/40_live_cascade.py --cohort PAIRED --policy P5 --mbps 200 --workers 2 --alert-rule none ;;
-report)   log report; python3 $E/50_report.py --out "${MANUSCRIPT:-$PWD/../manuscript}"
-          python3 $E/51_figures.py --out "${MANUSCRIPT:-$PWD/../manuscript}/figs" ;;
+wave2)    log "second wave (v2.2)"
+          bash $E/05b_fetch_wave2.sh
+          python3 $E/07b_generate_wave2.py
+          python3 $E/06b_index_wave2.py
+          python3 $E/10_benign_scan.py --policies v22 v221 --roles CONF DEV STRESS        # wave-1 effect
+          python3 $E/10_benign_scan.py --wave 2 --roles CONF2 STRESS2 DEV2 --policies v2 v21c v22 v221
+          python3 $E/08b_wave2_cohorts.py
+          python3 $E/03_make_derivatives.py --cohort PAIRED2
+          python3 $E/17_make_adaptive2.py --cohort ADAPT2
+          python3 $E/14_run_hcds.py --cohort PAIRED2 --policies v22 v2 v21c v221
+          python3 $E/14_run_hcds.py --cohort ADAPT2 --policies v22 v2 v221
+          for C in PAIRED ADAPT TRUNC; do python3 $E/14_run_hcds.py --cohort $C --policies v2 v1 v21c v22 v221; done
+          python3 $E/31_cost_bench.py --cohort PAIRED2 --policies v22 --tag _hcds_wave2 ;;
+tls)      log "E8 encrypted transport"; python3 $E/42_tls_proxy.py --panel 1000 ;;
+report)   log report; python3 $E/50_report.py --out "${MANUSCRIPT:-$PWD/paper}"
+          python3 $E/51_figures.py --out "${MANUSCRIPT:-$PWD/paper}/figs" ;;
 locks)    log locks;  if [[ "${VERIFY:-0}" == 1 ]]; then python3 $E/36_locks.py --verify; else python3 $E/36_locks.py; fi ;;
 *) echo "unknown stage $S"; exit 2 ;;
 esac; done

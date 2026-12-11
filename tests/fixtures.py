@@ -106,3 +106,53 @@ def png_with_private_chunk(payload: bytes) -> bytes:
     chunk = struct.pack(">I", len(payload)) + b"prVt" + payload
     chunk += struct.pack(">I", zlib.crc32(b"prVt" + payload) & 0xFFFFFFFF)
     return p[:i] + chunk + p[i:]
+
+
+# ------------------------------------------------------------------ policy v2.2 fixtures
+def heif_iloc(n_items: int = 2, item_len: int = 40, extra_mdat: bytes = b"") -> bytes:
+    """HEIF whose meta/iloc (version 0, 4-byte offsets/lengths) references every byte of mdat."""
+    ftyp = box(b"ftyp", b"heic" + b"\x00\x00\x00\x00" + b"mif1heic")
+    hdlr = full(b"hdlr", 0, b"\x00" * 4 + b"pict" + b"\x00" * 13)
+
+    def meta(mdat_payload_start):
+        ent = b"".join(struct.pack(">HHHII", i + 1, 0, 1, mdat_payload_start + i * item_len, item_len)
+                       for i in range(n_items))
+        iloc = full(b"iloc", 0, bytes([0x44, 0x00]) + struct.pack(">H", n_items) + ent)
+        return full(b"meta", 0, hdlr + iloc)
+
+    m = meta(0)
+    start = len(ftyp) + len(m) + 8
+    m = meta(start)
+    data = b"".join(bytes([0x20 + i]) * item_len for i in range(n_items))
+    return ftyp + m + box(b"mdat", data) + extra_mdat
+
+
+def sef(records: list[tuple[int, bytes, bytes]], version: int = 106) -> bytes:
+    blocks, entries, pos = b"", [], 0
+    for t, name, value in records:
+        blk = struct.pack("<HHI", 0, t, len(name)) + name + value
+        entries.append((t, pos, len(blk)))
+        blocks += blk
+        pos += len(blk)
+    d0 = len(blocks)
+    directory = b"SEFH" + struct.pack("<II", version, len(entries)) + b"".join(
+        struct.pack("<HHII", 0, t, d0 - p, n) for t, p, n in entries)
+    return blocks + directory + struct.pack("<I", len(directory)) + b"SEFT"
+
+
+def tiff(width: int = 8, height: int = 8, le: bool = True, extra_tags=()) -> bytes:
+    """Uncompressed 8-bit grey TIFF: header, pixel strip, one IFD (+ optional (tag, type, count, value))."""
+    E = "<" if le else ">"
+    pix = bytes(range(width * height))[: width * height]
+    strip_off = 8
+    ifd_off = strip_off + len(pix) + (len(pix) % 2)
+    tags = sorted([(256, 3, 1, width), (257, 3, 1, height), (258, 3, 1, 8), (259, 3, 1, 1), (262, 3, 1, 1),
+                   (273, 4, 1, strip_off), (277, 3, 1, 1), (278, 3, 1, height), (279, 4, 1, len(pix)),
+                   *extra_tags])
+    ent = b""
+    for tag, typ, cnt, val in tags:
+        v = struct.pack(E + "HH", val, 0) if typ == 3 else struct.pack(E + "I", val)
+        ent += struct.pack(E + "HHI", tag, typ, cnt) + v
+    hdr = (b"II" if le else b"MM") + struct.pack(E + "HI", 42, ifd_off)
+    body = pix + b"\x00" * (len(pix) % 2)
+    return hdr + body + struct.pack(E + "H", len(tags)) + ent + struct.pack(E + "I", 0)

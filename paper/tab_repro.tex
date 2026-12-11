@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\caption{Step-by-Step Reproduction (Repository \texttt{petro-tshakwanda/hcds-postids}, Script \texttt{experiments/reproduce\_all.sh})}
+\label{tab:repro}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rlp{0.47\textwidth}p{0.25\textwidth}r@{}}
+\toprule
+\# & Where & Command & Produces & Time \\
+\midrule
+1 & Host & \path|git clone https://github.com/petro-tshakwanda/hcds-postids.git && cd hcds-postids && mkdir data| & Code, manifests, shipped results & 1 min \\
+2 & Host & \path|docker build -t hcds-postids:2.2 -f environment/Dockerfile .| \; (offline: add \path|--build-arg RULESET=bundled|) & Image with Snort~3, Suricata, Zeek, ClamAV, ExifTool, Binwalk, pngcheck, Gifsicle, FFmpeg, mitmproxy & 2--3 h \\
+3 & Host & \path|make shell| \; (= \path|docker run --rm -it --network host --cap-add NET_ADMIN --cap-add NET_RAW -v $PWD:/work -v $PWD/data:/data -w /work hcds-postids:2.2 bash|) & Container shell & -- \\
+4 & Container & \path|python3 -m pytest -q tests && make smoke| & 74 unit tests; pipeline on synthetic files & 2 min \\
+5 & Container & \path|bash experiments/reproduce_all.sh corpora index| & 165{,}833 first-wave files (pinned) & 60 min \\
+6 & Container & \path|bash experiments/reproduce_all.sh e1| & E1: Tab.~\ref{tab:benign}, Fig.~\ref{fig:sources} & 20 min \\
+7 & Container & \path|bash experiments/reproduce_all.sh cohorts hcds| & E2, E5, E6: Tabs.~\ref{tab:paired}, \ref{tab:trunc}, \ref{tab:adaptive} & 15 min \\
+8 & Container & \path|bash experiments/reproduce_all.sh e4 cap cost| & E4, Prop.~\ref{prop:capacity}: Tabs.~\ref{tab:ablation}, \ref{tab:capacity}, \ref{tab:cost} & 90 min \\
+9 & Container & \path|bash experiments/reproduce_all.sh pcaps engines| & E3: Tab.~\ref{tab:engines} & 15 min--4 h \\
+10 & Container & \path|bash experiments/reproduce_all.sh baselines live| & E7: Tabs.~\ref{tab:tools}, \ref{tab:live} & 60 min \\
+11 & Container & \path|bash experiments/reproduce_all.sh wave2| & Second wave: Tabs.~\ref{tab:wave2}, \ref{tab:wave2paired}, \ref{tab:adaptive2} & 40 min \\
+12 & Container & \path|bash experiments/reproduce_all.sh tls| & E8: Tab.~\ref{tab:tls} & 10 min \\
+13 & Container & \path|bash experiments/reproduce_all.sh report| & All tables, figures, \path|paper/numbers.tex| & 1 min \\
+14 & Container & \path|VERIFY=1 bash experiments/reproduce_all.sh locks| & SHA-256 check of every object & 5 min \\
+15 & Host & \path|cd paper && pdflatex main && pdflatex main| & This article & 1 min \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\textwidth}{\raggedright Shortcut without re-running anything: \path|HCDS_DATA=$PWD/results/campaign bash experiments/reproduce_all.sh report| regenerates every table, figure and number from the shipped outputs. Requirements: Linux with Docker~24 or later, 2 cores, 8~GiB of memory, 60~GB of disk. Steps 10 (live cascade) and 12 need the \path|NET_ADMIN| and \path|NET_RAW| capabilities given in step~3.}
+\end{table*}

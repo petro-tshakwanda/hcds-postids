@@ -28,3 +28,27 @@ The full list of numbers is in `results/key_numbers.json` (written by `50_report
 | cost | HCD-S v2 persistent P50 / P99 / throughput (hardware-dependent) | 0.067 ms / 2.56 ms / 5,090 obj/s |
 | live | files reconstructed; kernel drops; live = offline decisions | every one of 12,000 in 11 runs; 0; 100 % |
 | live | P5 HCD-S runs with the GIF rule | 8,800 of 12,000 |
+
+## Second wave (stage `wave2`) and encrypted transport (stage `tls`)
+
+| Stage | Quantity | Expected |
+|---|---|---|
+| wave2 | files indexed (DEV2 / STRESS2 / CONF2) | 1,824 (282 / 327 / 1,215) from 13 sources; 54 wave-1 duplicates dropped |
+| wave2 | wave-1 decisions of v2 and v2.1c with the v2.2 code | 0 differences |
+| wave2 | frozen v2.2 design outputs vs pre-freeze run (wave 1 + DEV2) | 0 differences on 165,833 + 282 files |
+| wave2 | CONF2 JPEG false positives v2 → v2.1c | 24 / 210 (11.43 %) → 6 (2.86 %): −75 % |
+| wave2 | CONF2 HEIF false positives v2 → v2.2 | 19 / 44 → 1 (16 GPAC-tag padding and 2 second-`mdat` files fixed) |
+| wave2 | CONF2 TIFF / MP4 false positives, v2.2 | 1 / 443 (0.23 %); 14 / 471 (2.97 %; 11 from the MPEG conformance suite) |
+| wave2 | all CONF2, v2.2: false positives; abstentions | 22 / 1,215 (1.81 %); 42 (v2: 928) |
+| wave2 | wave-1 CONF false positives, v2.2 | 70 (0.051 %) |
+| wave2 | PAIRED2 detection v2.2 / v2.2.1 (post hoc) | 68.07 % / 95.89 % (MP4 35.88 → 98.73 %, HEIF 34.09 → 100 %); 0 explicit misses |
+| wave2 | ADAPT2: SEF outside grammar flagged; unreferenced `mdat` flagged; second `meta` flagged | 100 %; 97.7 / 98.0 %; 97.7 / 98.0 % (HEIF / MP4) |
+| wave2 | ADAPT2: forged references admitted (HEIF / MP4); TIFF private tag admitted | 89.3 / 93.2 %; 97.3 % (declared content: out of scope) |
+| wave2 | ADAPT2: oversized box header, TIFF dangling pointer | 100 % abstain |
+| wave2 | v2.2 cost on PAIRED2, P50 / throughput (hardware-dependent) | 0.188 ms / 894 objects/s |
+| cap | capacity at 1 MiB (bits): HEIF padding, JPEG/TIFF zero, BMFF zero tail, NHW, SEFD, GPAC tag | 38, 20, 2.8, 13.3, 59.0, 144.8 |
+| tls | Suricata on the TLS capture: fileinfo, http events, TLS sessions | 0, 0, 1 |
+| tls | Zeek on the TLS capture: files | 0 |
+| tls | add-on vs offline decisions | 100 % agreement |
+| tls | block mode: appended / benign files blocked | 990 / 1,000; 2 / 1,000 |
+| tls | adjudication P50 / P99; client P50 direct, proxy, proxy + HCD-S (hardware-dependent) | 0.044 / 1.43 ms; 0.28, 1.98, 2.02 ms |

@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\caption{Single-Rule Ablations of Policy v2}
+\label{tab:ablation}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Policy variant & Ben. FP & Ben. abst. & Att. det. & Att. abst. & Trunc. ben. abst. & Trunc. att. adm. & Adapt. adm. & Adapt. abst. \\
+\midrule
+v2 (frozen) & 125 & 262 & 5{,}925 & 75 & 920 & 45 & 2{,}562 & 822 \\
+\midrule
+-- PNG CRC check & 125 & 182 & 5{,}942 & 58 & 920 & 45 & 2{,}562 & 822 \\
+-- Samsung Motion Photo & 130 & 258 & 5{,}925 & 75 & 920 & 45 & 2{,}174 & 22 \\
+-- deep ISO-BMFF check & 125 & 262 & 5{,}925 & 75 & 920 & 45 & 2{,}950 & 434 \\
+-- JPEG micro-trailer & 126 & 262 & 5{,}925 & 75 & 920 & 45 & 2{,}174 & 822 \\
+-- JPEG scan resync & 125 & 263 & 5{,}925 & 75 & 920 & 45 & 2{,}562 & 822 \\
+-- GIF null padding & 126 & 262 & 5{,}925 & 75 & 920 & 45 & 2{,}420 & 822 \\
+-- GIF space padding & 125 & 262 & 5{,}925 & 75 & 920 & 45 & 2{,}445 & 822 \\
+-- GIF CRLF padding & 125 & 262 & 5{,}925 & 75 & 920 & 45 & 2{,}421 & 822 \\
+-- GIF missing trailer & 125 & 263 & 5{,}925 & 75 & 920 & 45 & 2{,}562 & 822 \\
+-- GIF LZW truncation & 125 & 264 & 5{,}925 & 75 & 2{,}400 & 0 & 2{,}562 & 822 \\
+-- WebP branch & 125 & 1{,}296 & 5{,}533 & 467 & 920 & 45 & 2{,}562 & 822 \\
+-- HEIF branch & 122 & 1{,}477 & 5{,}525 & 475 & 920 & 45 & 2{,}562 & 1{,}022 \\
+-- PDF branch & 125 & 5{,}028 & 5{,}525 & 475 & 920 & 45 & 2{,}163 & 1{,}421 \\
+abstain $\rightarrow$ \textsf{Susp.} & 387 & 0 & 6{,}000 & 0 & 0 & 45 & 2{,}562 & 0 \\
+abstain $\rightarrow$ \textsf{Clean} & 125 & 0 & 5{,}925 & 0 & 0 & 2{,}398 & 3{,}384 & 0 \\
+v1 (original) & 123 & 7{,}280 & 4{,}733 & 1{,}267 & 2{,}400 & 0 & 2{,}163 & 1{,}233 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\textwidth}{\raggedright Ben.: 136{,}452 CONF benign files. Att.: 6{,}000 PAIRED attack objects. Trunc.: TRUNC cohort (benign truncated files; attack objects appended to truncated carriers). Adapt.: 3{,}800 adaptive attack objects. ``--'' removes one rule; the last rows force every abstention.}
+\end{table*}

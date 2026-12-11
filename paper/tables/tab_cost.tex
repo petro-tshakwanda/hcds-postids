@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Per-Object Cost on the PAIRED Cohort (Single Process, Reference Machine)}
+\label{tab:cost}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Tool & Mode & Objects & P50 ms & P95 ms & P99 ms & Obj./s & RSS MiB \\
+\midrule
+HCD-S v1 & persistent & 11{,}950 & 0.098 & 0.79 & 3.78 & 4{,}089.6 & 24 \\
+HCD-S v1 & per-process & 1{,}000 & 57.012 & 89.22 & 104.33 & 16.1 & -- \\
+HCD-S v2 & persistent & 11{,}950 & 0.067 & 0.66 & 2.56 & 5{,}089.6 & 24 \\
+HCD-S v2 & per-process & 1{,}000 & 56.990 & 91.08 & 103.27 & 15.8 & -- \\
+ExifTool & per-process & 1{,}150 & 127.192 & 182.82 & 210.45 & 7.4 & -- \\
+ExifTool (-stay\_open) & persistent & 1{,}150 & 3.146 & 14.84 & 29.46 & 186.3 & 52 \\
+Binwalk 3 & per-process & 1{,}150 & 4.838 & 8.08 & 17.59 & 190.8 & -- \\
+Binwalk 3 (--search-all) & per-process & 1{,}150 & 4.831 & 9.22 & 23.35 & 179.6 & -- \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\textwidth}{\raggedright Persistent: one long-lived process reads paths on its standard input (ExifTool: its own \texttt{-stay\_open} mode). Per-process: one process per object (cold start), as a shell-out integration would do; Binwalk~3 has no persistent mode. Tools were run with the options of Table~\ref{tab:tools}. RSS: peak resident memory of the persistent process.}
+\end{table*}

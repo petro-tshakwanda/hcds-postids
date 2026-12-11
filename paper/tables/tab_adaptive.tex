@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\caption{Adaptive Adversaries (ADAPT Cohort): Outcome Shares (\%)}
+\label{tab:adaptive}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Attack class & n & Bits/obj. & v1 adm. & v1 abst. & v1 flag. & v2 adm. & v2 abst. & v2 flag. \\
+\midrule
+A2 GIF padding code & 400 & 17.6 & 100.0 & 0.0 & 0.0 & 100.0 & 0.0 & 0.0 \\
+A2 JPEG micro-trailer code & 400 & 6.5 & 0.0 & 1.0 & 99.0 & 97.0 & 1.0 & 2.0 \\
+A2 PDF padding code & 200 & 18.0 & 0.0 & 100.0 & 0.0 & 99.5 & 0.5 & 0.0 \\
+A3 Motion Photo, empty track & 400 & 256.0 & 97.0 & 3.0 & 0.0 & 0.0 & 100.0 & 0.0 \\
+A3 Motion Photo, forged track & 400 & 256.0 & 97.0 & 3.0 & 0.0 & 97.0 & 3.0 & 0.0 \\
+A4 PDF forged \texttt{\%\%EOF} & 200 & 256.0 & 0.0 & 100.0 & 0.0 & 0.0 & 0.0 & 100.0 \\
+A4 PDF incremental update & 200 & 256.0 & 0.0 & 100.0 & 0.0 & 100.0 & 0.0 & 0.0 \\
+A5 HEIF \texttt{free} box & 200 & 256.0 & 0.0 & 100.0 & 0.0 & 0.0 & 0.0 & 100.0 \\
+A7 in-band chunk/segment & 1{,}000 & 256.0 & 98.7 & 0.5 & 0.8 & 98.7 & 0.5 & 0.8 \\
+A8 abstention induction & 400 & 256.0 & 0.0 & 100.0 & 0.0 & 0.0 & 100.0 & 0.0 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\textwidth}{\raggedright Bits/obj.: information the class can carry per admitted object as constructed (A2: the bounded padding code; others: the 256-bit secret). A7 is out of scope by the threat model (in-band).}
+\end{table*}

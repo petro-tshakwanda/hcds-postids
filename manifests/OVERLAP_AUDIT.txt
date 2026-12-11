@@ -1,30 +1,78 @@
 # SHA-256 overlap between carrier sets (0 = disjoint).
 # Cohorts are disjoint by construction (08_sample_cohort.py --exclude-cohorts);
-# every cohort must lie inside role:CONF and share nothing with DEV or STRESS.
+# wave-1 cohorts lie inside role:CONF, wave-2 cohorts (PAIRED2, ADAPT2) inside role:CONF2;
+# ADAPT2 reuses PAIRED2 carriers by design (adaptive objects are new files).
 
       PAIRED & BG                 0
       PAIRED & TRUNC              0
       PAIRED & ADAPT              0
+      PAIRED & PAIRED2            0
+      PAIRED & ADAPT2             0
       PAIRED & role:DEV           0
       PAIRED & role:CONF       6000
       PAIRED & role:STRESS        0
+      PAIRED & role:DEV2          0
+      PAIRED & role:CONF2         0
+      PAIRED & role:STRESS2       0
           BG & TRUNC              0
           BG & ADAPT              0
+          BG & PAIRED2            0
+          BG & ADAPT2             0
           BG & role:DEV           0
           BG & role:CONF      22200
           BG & role:STRESS        0
+          BG & role:DEV2          0
+          BG & role:CONF2         0
+          BG & role:STRESS2       0
        TRUNC & ADAPT              0
+       TRUNC & PAIRED2            0
+       TRUNC & ADAPT2             0
        TRUNC & role:DEV           0
        TRUNC & role:CONF       2400
        TRUNC & role:STRESS        0
+       TRUNC & role:DEV2          0
+       TRUNC & role:CONF2         0
+       TRUNC & role:STRESS2       0
+       ADAPT & PAIRED2            0
+       ADAPT & ADAPT2             0
        ADAPT & role:DEV           0
        ADAPT & role:CONF       1400
        ADAPT & role:STRESS        0
+       ADAPT & role:DEV2          0
+       ADAPT & role:CONF2         0
+       ADAPT & role:STRESS2       0
+     PAIRED2 & ADAPT2           344
+     PAIRED2 & role:DEV           0
+     PAIRED2 & role:CONF          0
+     PAIRED2 & role:STRESS        0
+     PAIRED2 & role:DEV2          0
+     PAIRED2 & role:CONF2      1168
+     PAIRED2 & role:STRESS2       0
+      ADAPT2 & role:DEV           0
+      ADAPT2 & role:CONF          0
+      ADAPT2 & role:STRESS        0
+      ADAPT2 & role:DEV2          0
+      ADAPT2 & role:CONF2       344
+      ADAPT2 & role:STRESS2       0
     role:DEV & role:CONF          0
     role:DEV & role:STRESS        0
+    role:DEV & role:DEV2          0
+    role:DEV & role:CONF2         0
+    role:DEV & role:STRESS2       0
    role:CONF & role:STRESS        0
+   role:CONF & role:DEV2          0
+   role:CONF & role:CONF2         0
+   role:CONF & role:STRESS2       0
+ role:STRESS & role:DEV2          0
+ role:STRESS & role:CONF2         0
+ role:STRESS & role:STRESS2       0
+   role:DEV2 & role:CONF2         0
+   role:DEV2 & role:STRESS2       0
+  role:CONF2 & role:STRESS2       0
 
       PAIRED size   6000; outside CONF: 0
           BG size  22200; outside CONF: 0
        TRUNC size   2400; outside CONF: 0
        ADAPT size   1400; outside CONF: 0
+     PAIRED2 size   1168; outside CONF2: 0
+      ADAPT2 size    344; outside CONF2: 0

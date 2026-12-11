@@ -128,6 +128,6 @@ def fig_adaptive(out):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(REPO.parent / "manuscript" / "figs"))
+    ap.add_argument("--out", default=str(REPO / "paper" / "figs"))
     out = Path(ap.parse_args().out); out.mkdir(parents=True, exist_ok=True)
     fig_sources(out); fig_truncation(out); fig_adaptive(out)

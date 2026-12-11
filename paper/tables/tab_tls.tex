@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Encrypted Transport: HTTPS Downloads of a PAIRED Panel With and Without a Decrypting Proxy}
+\label{tab:tls}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Condition & Objects & P50 ms & P95 ms & P99 ms & Intact & Blocked \\
+\midrule
+Direct TLS (no proxy) & 2{,}000 & 0.28 & 0.71 & 2.02 & 2{,}000 & 0 \\
+Decrypting proxy & 2{,}000 & 1.98 & 4.53 & 9.70 & 2{,}000 & 0 \\
+Proxy + HCD-S (observe) & 2{,}000 & 2.02 & 3.80 & 8.36 & 2{,}000 & 0 \\
+Proxy + HCD-S (block) & 2{,}000 & 1.88 & 4.36 & 9.02 & 1{,}008 & 992 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\columnwidth}{\raggedright Client-side time per object (request to last byte) over TLS~1.3 on the loopback interface, one persistent connection. Intact: body identical to the original (SHA-256). Blocked: responses replaced by 403 because HCD-S decided \textsf{Suspicious}.}
+\end{table}

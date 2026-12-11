@@ -1,6 +1,6 @@
 # Convenience targets. `image`, `image-offline` and `shell` run on the HOST; every other target
 # runs INSIDE the container opened by `make shell` (see README, section 3).
-IMAGE ?= hcds-postids:2.0
+IMAGE ?= hcds-postids:2.2
 DATA  ?= $(PWD)/data
 
 .PHONY: image image-offline shell versions test smoke reproduce report verify analytic clean
@@ -30,7 +30,7 @@ smoke:            ## whole pipeline on 48 synthetic carriers (~1 min, no corpora
 reproduce:        ## every experiment of the article, in order (~6-8 h)
 	bash experiments/reproduce_all.sh
 
-report:           ## tables, figures and numbers.tex (MANUSCRIPT=dir, default ../manuscript)
+report:           ## tables, figures and numbers.tex (MANUSCRIPT=dir, default ./paper)
 	bash experiments/reproduce_all.sh report
 
 verify:           ## re-hash every evaluated object and compare with manifests/derivatives

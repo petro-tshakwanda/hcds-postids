@@ -1,0 +1,9 @@
+{
+ "suricata_fileinfo": 0,
+ "suricata_tls_sessions": 1,
+ "suricata_http": 0,
+ "suricata_alerts": 0,
+ "zeek_files": 0,
+ "zeek_ssl": 1,
+ "zeek_http": 0
+}

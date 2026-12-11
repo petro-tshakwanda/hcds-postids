@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\caption{Capacity $C_L$ (bits) of Every Admitted Residual Grammar, by Maximum Residual Length $L$}
+\label{tab:capacity}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Admitted grammar & Policy & 1 KiB & 1 MiB & 1 GiB \\
+\midrule
+JPEG micro-trailer $\mathcal M_{16}$ & v2 & 6.5 & 6.5 & 6.5 \\
+GIF padding $\mathcal P_{\mathrm{GIF}}$ & v1, v2 & 11.5 & 21.3 & 31.3 \\
+PDF padding & v2 & 12.3 & 22.2 & 32.2 \\
+ISO-BMFF zero padding boxes ($\le 2$) & v2 & 18.0 & 38.0 & 58.0 \\
+JPEG zero padding & v2.1c & 10.0 & 20.0 & 30.0 \\
+TIFF zero padding & v2.2 & 10.0 & 20.0 & 30.0 \\
+ISO-BMFF zero tail ($<8$ bytes) & v2.2 & 2.8 & 2.8 & 2.8 \\
+Nokia \texttt{NHW\_dddd} box & v2.2 & 13.3 & 13.3 & 13.3 \\
+Samsung SEF records (\texttt{sefd}) & v2.2 & 59.0 & 59.0 & 59.0 \\
+GPAC producer tag & v2.2 & 134.8 & 144.8 & 154.8 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\columnwidth}{\raggedright An unconstrained suffix of length $L$ carries $8L$ bits ($8.4\times10^6$ at 1~MiB). Certified containers (Motion Photo video, PDF incremental updates, referenced ISO-BMFF items, TIFF tag values) are not capacity-bounded and are listed in Section~\ref{sec:security}.}
+\end{table}

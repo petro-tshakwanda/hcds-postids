@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Truncated Files (TRUNC Cohort): Benign Truncations and Appends to Truncated Carriers}
+\label{tab:trunc}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+Format & Objects & n & v1 adm. & v1 abst. & v1 flag. & v2 adm. & v2 abst. & v2 flag. \\
+\midrule
+GIF & benign & 1{,}600 & 0 & 1{,}600 & 0 & 1{,}480 & 120 & 0 \\
+GIF & attack & 1{,}600 & 0 & 1{,}599 & 1 & 45 & 1{,}554 & 1 \\
+JPEG & benign & 400 & 0 & 400 & 0 & 0 & 400 & 0 \\
+JPEG & attack & 400 & 0 & 399 & 1 & 0 & 399 & 1 \\
+PNG & benign & 400 & 0 & 400 & 0 & 0 & 400 & 0 \\
+PNG & attack & 400 & 0 & 400 & 0 & 0 & 400 & 0 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\columnwidth}{\raggedright adm.: admitted (\textsf{Clean}/\textsf{Legitimate}); abst.: \textsf{Indeterminate}; flag.: \textsf{Suspicious}.}
+\end{table}

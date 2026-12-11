@@ -16,7 +16,7 @@ from common import ROOT, read_csv, sha256_file
 
 REPO = Path(__file__).resolve().parents[1]
 MAN = REPO / "manifests"
-COHORTS = ["PAIRED", "BG", "TRUNC", "ADAPT"]
+COHORTS = ["PAIRED", "BG", "TRUNC", "ADAPT", "PAIRED2", "ADAPT2"]
 
 
 def main():
@@ -49,14 +49,19 @@ def main():
     idx = read_csv(MAN / "corpora" / "index.csv")
     for role in ("DEV", "CONF", "STRESS"):
         sets["role:" + role] = {r["sha256"] for r in idx if r.get("role") == role}
+    idx2 = read_csv(MAN / "corpora" / "index_wave2.csv")
+    for role in ("DEV2", "CONF2", "STRESS2"):
+        sets["role:" + role] = {r["sha256"] for r in idx2 if r.get("role") == role}
     lines = ["# SHA-256 overlap between carrier sets (0 = disjoint).",
              "# Cohorts are disjoint by construction (08_sample_cohort.py --exclude-cohorts);",
-             "# every cohort must lie inside role:CONF and share nothing with DEV or STRESS.", ""]
+             "# wave-1 cohorts lie inside role:CONF, wave-2 cohorts (PAIRED2, ADAPT2) inside role:CONF2;",
+             "# ADAPT2 reuses PAIRED2 carriers by design (adaptive objects are new files).", ""]
     for x, y in itertools.combinations(sets, 2):
         lines.append(f"{x:>12} & {y:<12} {len(sets[x] & sets[y]):>7}")
     lines.append("")
     for c in COHORTS:
-        lines.append(f"{c:>12} size {len(sets[c]):>6}; outside CONF: {len(sets[c] - sets['role:CONF'])}")
+        home = "role:CONF2" if c.endswith("2") else "role:CONF"
+        lines.append(f"{c:>12} size {len(sets[c]):>6}; outside {home[5:]}: {len(sets[c] - sets[home])}")
     (MAN / "OVERLAP_AUDIT.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

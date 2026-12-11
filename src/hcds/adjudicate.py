@@ -13,7 +13,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Optional
 
-from . import gif, heif, jpeg, pdf, png, webp
+from . import gif, heif, jpeg, mp4, pdf, png, tiff, webp
 from .policy import V2, Policy
 from .types import ParseState, Verdict
 
@@ -32,7 +32,7 @@ PROJECTION = {  # H_S(x), manuscript Eq. (2)
     Decision.INDETERMINATE: None,  # abstention
 }
 
-_MODULES = {"PNG": png, "JPEG": jpeg, "GIF": gif, "WEBP": webp, "HEIF": heif, "PDF": pdf}
+_MODULES = {"PNG": png, "JPEG": jpeg, "GIF": gif, "WEBP": webp, "HEIF": heif, "PDF": pdf, "TIFF": tiff, "MP4": mp4}
 
 
 @dataclass
@@ -69,6 +69,10 @@ def infer_format(data: bytes, pol: Policy = V2) -> Optional[str]:
         return "HEIF"
     if pol.pdf and pdf.identify(data):
         return "PDF"
+    if pol.tiff and tiff.identify(data):
+        return "TIFF"
+    if pol.mp4 and mp4.identify(data):
+        return "MP4"
     return None
 
 
@@ -86,7 +90,7 @@ def _decide(data: bytes, pol: Policy):
     if not tail:
         return fmt, p.state, Decision.CLEAN, p.reason, p.end, 0
     v, reason = mod.validate(tail, p.context, pol)
-    if p.reason.startswith("HEIF_") and p.reason not in ("HEIF_BOXES_RESOLVED",):
+    if p.reason.startswith(("HEIF_", "MP4_")) and not p.reason.endswith("_BOXES_RESOLVED"):
         reason = p.reason            # the parser already located the anomalous structure
     d = {Verdict.L: Decision.LEGITIMATE, Verdict.I: Decision.INDETERMINATE, Verdict.S: Decision.SUSPICIOUS}[v]
     return fmt, p.state, d, reason, p.end, len(tail)

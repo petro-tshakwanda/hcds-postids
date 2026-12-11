@@ -1,0 +1,39 @@
+\begin{table}[t]
+\centering
+\caption{Notation}
+\label{tab:symbols}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}p{0.31\columnwidth}p{0.65\columnwidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Definition} \\
+\midrule
+$x$, $x'=x\Vert p$ & Reconstructed file; file with payload $p$ appended ($\Vert$: concatenation) \\
+$f$, $\hat f$ & Format of $x$; format identified by content ($\varnothing$: none) \\
+$N(x)$ & Length of $x$ in bytes \\
+$E_f(x)$ & Logical end: offset just after the resolved termination (or last referenced byte) \\
+$T_f(x)$, $\Delta_f(x)$ & Residual $x[E_f(x):N(x)]$ and its length $N(x)-E_f(x)$ \\
+$P_f(x)=(q_f,E_f,\sigma_f)$ & Parser output: parse state, logical end, structural context \\
+$q_f\in\{\mathsf C,\mathsf A,\mathsf U\}$ & Canonical with resolved end; admissible, nothing to adjudicate; unresolved \\
+$V_f$, $v_f\in\{\mathsf L,\mathsf S,\mathsf I\}$ & Validator; admissible, anomalous, unresolved residual \\
+$D_H(x)$ & HCD-S decision: \cln, \leg, \sus, or \ind \\
+$H_S(x)\in\{1,0,\bot\}$ & Projection of $D_H$: positive, negative, abstention, Eq.~\eqref{eq:projection} \\
+$D_0(x)$, $S(x)$ & Native (upstream) decision; Snort decision ($1$ if an alert maps to $x$) \\
+$D_{\mathrm{Post}}(x)$ & Asymmetric Post-IDS composition, Eq.~\eqref{eq:dpost} \\
+P1--P5 ($D_1$--$D_5$) & Integration policies: $S$; $H_S$; $S\lor H_S$; consensus; conditional cascade \\
+$\pi$ & Adjudication policy (v1, v2, v2.1c, v2.2, v2.2.1); also prevalence in PPV formulas \\
+$\mathcal A_L(V)$, $C_L(V)$ & Admitted residuals of length $\le L$; capacity $\log_2|\mathcal A_L(V)|$ bits \\
+$\mathcal P_{\mathrm{GIF}}$, $W_{1:4}$ & GIF padding grammar; whitespace strings of length 1--4 \\
+$\mathcal M_{16}$ & JPEG micro-trailer grammar (88 strings) \\
+$\mathcal R(x)$ & Byte ranges referenced by the file's own structures (TIFF IFDs; ISO-BMFF items, tracks, fragments) \\
+$u(B)$ & Non-zero bytes of box $B$ that no range of $\mathcal R(x)$ covers \\
+$\tau$ & Small-inconsistency bound for $u(B)$ (64 bytes), above which a box is a residual \\
+$R_{\mathrm{FN}}$ & Fraction of native false negatives recovered by HCD-S \\
+$\mathrm{FPR}_{\cap}$ & Fraction of benign objects flagged by both $D_0$ and $H_S$ \\
+$c_S$, $c_H$ & Per-object cost of the upstream engine and of HCD-S \\
+$\pi^\star$ & Break-even prevalence $f/(t+f)$ for TPR $t$ and FPR $f$ \\
+$L$ & Maximum residual length considered by a capacity bound \\
+\bottomrule
+\end{tabular*}
+\end{table}

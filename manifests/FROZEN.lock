@@ -9,3 +9,15 @@ dev_design_changes: pdf linearization (/L) rule; jpeg_scan_resync with abstentio
 released_source_sha256: bb8cf2e136945633fc8ea0d6c864d126e6a21e8c75a8a4e8eb9670e02fc8e270
 released_note: the released src/hcds is the frozen v2.0.0 plus three post hoc switches (jpeg_mpf, jpeg_zero_pad, jpeg_micro_d9) that are False under policies v1 and v2 and True only under v21c.
 regression_check: policy v2 decisions of the released code are identical to those of the frozen code on all 165,833 corpus files (0 differences); every cohort result (PAIRED, TRUNC, ADAPT, BG) was produced by the released code.
+
+# ---- policy v2.2 (second experimental wave)
+# Designed on: all wave-1 files (now development data for v2.2) and the DEV2 sources of the second wave
+# (w2_imagetiff, w2_mp4parse); frozen BEFORE any CONF2 or STRESS2 file of wave 2 was adjudicated.
+# Design-check outputs: results/design_v22/. The frozen source itself is archived in manifests/frozen_src_v22.tar.gz.
+frozen_v22_utc: 2026-12-11T22:13:23Z
+hcds_version_v22: 2.2.0
+source_sha256_v22: bcfc483369d9fe9488b96e0b448ad1351c403fd793d7d924b0780a01de761075
+policy_v22: HCDS-2.2.0 {'policy_id': 'HCDS-2.2.0', 'png_crc_check': True, 'jpeg_motion_google': True, 'jpeg_motion_samsung': True, 'jpeg_motion_deep_bmff': True, 'jpeg_micro_trailer': True, 'jpeg_micro_max': 16, 'jpeg_scan_resync': True, 'gif_pad_null': True, 'gif_pad_space': True, 'gif_pad_crlf': True, 'gif_pad_ws4': True, 'gif_missing_trailer_ok': True, 'gif_truncation_lzw': True, 'webp': True, 'heif': True, 'pdf': True, 'jpeg_mpf': True, 'jpeg_zero_pad': True, 'jpeg_micro_d9': True, 'bmff_ref_coverage': True, 'bmff_truncation_abstain': True, 'bmff_xmp_uuid': True, 'heif_sefd': True, 'tiff': True, 'mp4': True, 'force_unresolved': ''}
+regression_check_v22: with this code, policies v2 and v2.1c give the same decision and reason code as before on every wave-1 file (0 differences).
+design_note_v22: the last two design changes before the freeze (an ISO-BMFF media box that no reference touches is never "small inconsistency"; MP4 ignores item locations of a file-level 'meta') came from the threat analysis on synthetic carriers (tests/test_v22.py, 17_make_adaptive2.py), not from corpus data. The design-check outputs in results/design_v22/ equal the frozen v2.2 decisions on all 165,833 wave-1 files and all 282 DEV2 files (0 differences).
+post_hoc_v221: HCDS-2.2.1-candidate = v2.2 + bmff_truncation_known_types, defined AFTER the PAIRED2 results of v2.2 were seen (appended text was read as an oversized box header -> abstention). It is reported as post hoc only; on CONF2 benign files its decisions are identical to v2.2.

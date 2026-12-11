@@ -1,0 +1,12 @@
+# source-id  repository  commit   (wave 2; role in experiments/06b_index_wave2.py)
+w2_exifr MikeKovarik/exifr 6cbf6e921688faf7723e1f2e0b9e672d1f0aa21c
+w2_exiv2 Exiv2/exiv2 1d660e9912ec114fe34d77ba0937f91e522aaf3f
+w2_immich immich-app/test-assets ee92ed3e9e209a07a8a6ed5e7f78e58f73f04034
+w2_exiftool exiftool/exiftool a0eb57a5eb9f043bd67530fec6efece88931bb64
+w2_ultrahdr google/libultrahdr d8e97e369e8719e4cd4120cbda071503341d9c3f
+w2_exifreader mattiasw/ExifReader 88fbbec96d9f66889ecb7c604830ff4a797fe3c4
+w2_libexif libexif/libexif 90a7b51e52044fea2ba2307984c4bd8555e157f0
+w2_ffc MPEGGroup/FileFormatConformance 767a5bcb9fa4841d1b3bb0ca112a6e7d4c6bf067
+w2_gopro gopro/gpmf-parser 40a3826be167b7683a1500d68ef8faad560e7148
+w2_mp4parse mozilla/mp4parse-rust e9ee67b77f1eca99939f3e06e9adc09bf368cf3a
+w2_imagetiff image-rs/image-tiff 3302936b08e2260d4c66f40f51170efbb1fded4c

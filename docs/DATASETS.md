@@ -95,3 +95,32 @@ The first draft of the article used licensed image collections (BOSSBase, Open I
 and others). They are not needed to reproduce any result of the article. For readers who hold
 them, `01_make_manifest.py` and `02_build_carriers.py` build cohorts from a local copy with the
 same pipeline (`02_build_carriers.py` refuses files whose hash differs from the manifest).
+
+## Second wave (stage `wave2`)
+
+Fetched by `experiments/05b_fetch_wave2.sh` at the commits of `manifests/corpora/git_sources_wave2.lock`
+(Git LFS objects resolved and checked by SHA-256); generated files by `07b_generate_wave2.py`
+(`manifests/corpora/encoders_wave2.lock`). Roles are assigned per source before any CONF2 file is
+adjudicated; STRESS2 is selected by path (`fuzz|poc|crash|cve|issue|corrupt|oom|bug|invalid`).
+Files already present in wave 1 (54) are dropped.
+
+| Source | Repository @ commit | CONF2 | DEV2 | STRESS2 |
+|---|---|---:|---:|---:|
+| w2_exifr | MikeKovarik/exifr @ 6cbf6e9 | 48 | 0 | 14 |
+| w2_exifreader | mattiasw/ExifReader @ 88fbbec | 11 | 0 | 1 |
+| w2_exiftool | exiftool/exiftool @ a0eb57a | 68 | 0 | 0 |
+| w2_exiv2 | Exiv2/exiv2 @ 1d660e9 | 133 | 0 | 153 |
+| w2_ffc | MPEGGroup/FileFormatConformance @ 767a5bc | 167 | 0 | 0 |
+| w2_gopro | gopro/gpmf-parser @ 40a3826 | 18 | 0 | 0 |
+| w2_immich | immich-app/test-assets @ ee92ed3 | 52 | 0 | 0 |
+| w2_libexif | libexif/libexif @ 90a7b51 | 9 | 0 | 0 |
+| w2_ultrahdr | google/libultrahdr @ d8e97e3 | 9 | 0 | 0 |
+| w2_imagetiff | image-rs/image-tiff @ 3302936 | 0 | 206 | 132 |
+| w2_mp4parse | mozilla/mp4parse-rust @ e9ee67b | 0 | 76 | 27 |
+| w2_gen_tiff_pillow | Pillow TIFF encoder (generated) | 400 | 0 | 0 |
+| w2_gen_mp4_ffmpeg | FFmpeg 6.1.1 (MP4, faststart, fragmented MP4, MOV) | 300 | 0 | 0 |
+| **Total** | 13 sources | **1,215** | **282** | **327** |
+
+Cohorts (`08b_wave2_cohorts.py`, `manifests/cohorts/PAIRED2.csv`, `ADAPT2.csv`), all inside CONF2
+(`manifests/OVERLAP_AUDIT.txt`): PAIRED2 1,168 carriers (JPEG 210, HEIF 44, TIFF 443, MP4 471),
+ADAPT2 344 carriers (ten classes of `17_make_adaptive2.py`).
