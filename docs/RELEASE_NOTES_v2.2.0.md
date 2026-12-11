@@ -1,6 +1,6 @@
 Code, manifests and per-object outputs of the IEEE Access submission
 "Capacity-Bounded Structural Adjudication of Post-Terminal Appends for Recovering Intrusion
-Detection False Negatives" (Mpiana, Tshakwanda, Kasereka, Kasoro).
+Detection False Negatives" (Mukinayi, Tshakwanda, Kasereka, Kumar, Mulenda).
 
 New since v2.0.1
 - Policy v2.2 (frozen before confirmation; source in `manifests/frozen_src_v22.tar.gz`): TIFF and

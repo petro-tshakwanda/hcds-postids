@@ -1,7 +1,8 @@
 # LaTeX sources of the article
 
-`main.tex` inputs `numbers.tex`, `tab_*.tex`, `tables/*.tex` and `figs/*.png`, all written by
-`experiments/50_report.py` and `experiments/51_figures.py` (`bash experiments/reproduce_all.sh report`).
+`main.tex` inputs `numbers.tex`, `tab_*.tex`, `tables/*.tex`, `figs/*.png` and the author photos `bio/*.jpg`.
+`numbers.tex`, `tables/` and `figs/` are written by `experiments/50_report.py` and `experiments/51_figures.py`
+(`bash experiments/reproduce_all.sh report`).
 No number in the text is typed by hand.
 
 The IEEE Access class, logos and fonts are IEEE's and are not redistributed here. To compile:

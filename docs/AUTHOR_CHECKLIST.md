@@ -10,7 +10,7 @@ colour (`\renewcommand{\authorcheck}[1]{#1}`) only after every item is resolved.
 | IEEE Access item | Status |
 |---|---|
 | IEEE Access template, LaTeX source and PDF supplied, each ≤ 40 MB | `paper/` + template files; PDF ≈ 1.0 MB |
-| Under 20 pages | 17 pages |
+| Under 20 pages | 18 pages (with five biographies) |
 | Manuscript type | Research Article |
 | 3–10 keywords | 9 keywords |
 | Every abbreviation defined at first use in the body, even if defined in the abstract | checked; full list in Table 1 (Abbreviations and Acronyms) |
@@ -23,9 +23,9 @@ colour (`\renewcommand{\authorcheck}[1]{#1}`) only after every item is resolved.
 
 ## B. Steps only the authors can take
 
-1. **Affiliations**: confirm department, city and postcode for authors 1 and 4; author 3 has no postcode yet (the LaTeX comment is kept). Add IEEE membership grades if any (`\IEEEmembership{Member, IEEE}`).
+1. **Affiliations**: done (five authors, numbered by first appearance; Kasereka and Mulenda share affiliation 3). The University of Indianapolis address (affiliation 4) still has no postcode. Petro M. Tshakwanda and Harsh Kumar are listed as Senior Members, IEEE; confirm that no other author holds an IEEE grade.
 2. **Funding** (`\tfootnote`): state the funding, or write "This work received no external funding."
-3. **Biographies for every author** (required): degrees with field, institution and year; current position; research interests. Photos (25×32 mm, 220 dpi) are optional.
+3. **Biographies and photos**: done for all five authors (`paper/bio/*.jpg`, metadata removed). Several biographies give degrees without years (Tshakwanda, Kasereka's M.Sc. degrees, Kumar, Mulenda); IEEE style asks for the year of each degree. Mukinayi's photo was cropped to portrait format; the Kasereka photo is 300 × 375 px (300 dpi at 1 in, enough). At the final stage upload each photo as a separate file.
 4. **AI-use disclosure** (Acknowledgment): adjust the draft to your actual use. IEEE requires naming the AI system and citing the sections it affected.
 5. **ORCID iD** of the submitting author (required in ScholarOne); recommended for all authors.
 6. **Grammar**: run the IEEE Author Center grammar checker (Writefull, free for IEEE authors) on the final text.
@@ -34,7 +34,7 @@ colour (`\renewcommand{\authorcheck}[1]{#1}`) only after every item is resolved.
 9. **Engine rule sets**: the engine results used the rule sets bundled with the engines' sources (the build machine could not reach snort.org, Emerging Threats or ClamAV mirrors; ClamAV is reported n/a). With network access, rebuild with `make image`, run `bash experiments/reproduce_all.sh pcaps engines live tls report`, recompile; every number updates automatically. Then adjust the sentence on rule sets and the threats paragraph.
 10. **Hardware line**: timings come from a 2-vCPU cloud VM; update if you re-run them.
 11. **References**: confirm details of the 2026 references (Dung; Cerasuolo *et al.*; Wardana *et al.*; Elangovan *et al.*) on the publisher pages.
-12. **Figures for production**: at the final stage, upload each figure as a separate file named after the first author (`mpian1.pdf`, `mpian2.png`, …): `fig_architecture.pdf`, `figs/*.png`.
+12. **Figures for production**: at the final stage, upload each figure as a separate file named after the first author (`mukin1.pdf`, `mukin2.png`, …): `fig_architecture.pdf`, `figs/*.png`.
 13. **Supplementary material** (optional): the reproduction guide (`docs/REPRODUCE.md`) may be uploaded as a PDF; a video, if any, ≤ 100 MB.
 14. **Reviewers**: ScholarOne asks for suggested and, optionally, opposed reviewers; prepare names, institutions and e-mails without conflicts of interest.
 15. **Cover letter**: state novelty (capacity-bounded adjudication, two-wave frozen confirmation, TLS evaluation) and that the work is not under review elsewhere.

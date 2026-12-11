@@ -173,7 +173,7 @@ Engine numbers depend on the installed rule sets (`/opt/hcds/rules/RULES.lock`):
 
 ```bash
 cd paper
-pdflatex main && pdflatex main     # IEEE Access template files are included; 17 pages
+pdflatex main && pdflatex main     # after adding the IEEE Access template files (paper/README.md); 18 pages
 ```
 
 ## 8. Use HCD-S on your own files  [container]

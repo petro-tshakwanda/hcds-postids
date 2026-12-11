@@ -3,12 +3,12 @@ layout: default
 title: "Capacity-Bounded Structural Adjudication of Post-Terminal Appends for Recovering Intrusion Detection False Negatives"
 ---
 
-**Fernand Mpiana**¹, **Petro M. Tshakwanda**², **Selain Kasereka**³, **Nathanaël Kasoro**⁴
+**Fernand M. Mukinayi**¹, **Petro M. Tshakwanda**², **Selain K. Kasereka**³, **Harsh Kumar**⁴, **Nathanaël K. Mulenda**³
 
-¹ École Supérieure d'Informatique Salama (ESIS Salama), Lubumbashi, DR Congo ·
+¹ Department of Networks and Systems Administration, Faculty of Computer Science, Don Bosco University of Lubumbashi, DR Congo ·
 ² Department of Electrical and Computer Engineering, University of New Mexico, Albuquerque, NM, USA ·
-³ Université de Kinshasa, Kinshasa, DR Congo ·
-⁴ Université de Kinshasa, Kinshasa, DR Congo
+³ Mathematics, Statistics and Computer Science Department, University of Kinshasa, DR Congo ·
+⁴ R. B. Annis School of Engineering, University of Indianapolis, Indianapolis, IN, USA
 
 Corresponding author: Petro M. Tshakwanda (pmushidi@unm.edu) · *IEEE Access*, submitted, 2026
 
@@ -82,8 +82,8 @@ gives every command, where to run it, what it produces and how long it takes.
 ## Cite
 
 ```bibtex
-@article{mpiana2026hcds,
-  author  = {Mpiana, Fernand and Tshakwanda, Petro M. and Kasereka, Selain and Kasoro, Nathana{\"e}l},
+@article{mukinayi2026hcds,
+  author  = {Mukinayi, Fernand Mpiana and Tshakwanda, Petro M. and Kasereka, Selain K. and Kumar, Harsh and Mulenda, Nathana{\"e}l Kasoro},
   title   = {Capacity-Bounded Structural Adjudication of Post-Terminal Appends for Recovering
              Intrusion Detection False Negatives},
   journal = {IEEE Access},

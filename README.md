@@ -3,7 +3,7 @@
 Code, container recipe, manifests, campaign outputs and step-by-step instructions that regenerate
 **every corpus, result, table, figure and number** of
 
-> F. Mpiana, P. M. Tshakwanda, S. Kasereka, and N. Kasoro, "Capacity-Bounded Structural
+> F. M. Mukinayi, P. M. Tshakwanda, S. K. Kasereka, H. Kumar, and N. K. Mulenda, "Capacity-Bounded Structural
 > Adjudication of Post-Terminal Appends for Recovering Intrusion Detection False Negatives,"
 > *IEEE Access*, submitted, 2026.
 
