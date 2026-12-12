@@ -2,7 +2,7 @@
 """Encoder-produced benign TIFF and MP4/MOV files for the second wave (sources w2_gen_tiff_pillow,
 w2_gen_mp4_ffmpeg), written to $HCDS_DATA/raw2/. Run INSIDE the container (pinned encoders):
   Pillow 11.0.0 (libtiff)  : TIFF with no compression, LZW, Deflate, PackBits, JPEG (80 files each)
-  ffmpeg 6.1.1 (libx264)   : 2-second H.264 clips from still images, muxed as MP4 (moov at end),
+  ffmpeg 6.1.1 (libx264, -threads 3: x264 output depends on its thread count)   : 2-second H.264 clips from still images, muxed as MP4 (moov at end),
                              MP4 with faststart, fragmented MP4 and QuickTime MOV (75 files each)
 Inputs: a deterministic sample of wave-1 CONF JPEGs, ranked by SHA-256(relpath + "|wave2"), i.e.
 a different sample from 07_generate_encoded.py. Then run 06b_index_wave2.py.
@@ -68,7 +68,7 @@ def main():
         dst = out / f"{i:05d}_{mode}{ext}"
         if not dst.exists():
             cmd = ["ffmpeg", "-loglevel", "error", "-y", "-loop", "1", "-t", "2", "-framerate", "10", "-i", str(p),
-                   "-vf", "scale=320:-2", "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                   "-vf", "scale=320:-2", "-c:v", "libx264", "-preset", "veryfast", "-threads", "3", "-pix_fmt", "yuv420p",
                    "-bitexact", "-map_metadata", "-1", *flags, str(dst)]
             r = subprocess.run(cmd, capture_output=True)
             if r.returncode != 0:

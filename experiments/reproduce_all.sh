@@ -68,7 +68,9 @@ engines)  log "engines (rules: $(head -1 ${HCDS_RULES:-/opt/hcds/rules}/RULES.lo
           python3 $E/30_stats.py --cohort PAIRED --reference HCDS \
                   --methods HCDS MIN_PT P1 P4 P5 POST_snort POST_suricata POST_zeek POST_any
           ;;
-baselines) log baselines; python3 $E/15_run_baselines.py --cohort PAIRED --panel 400 ;;
+baselines) log baselines; python3 $E/15_run_baselines.py --cohort PAIRED --panel 400
+          python3 $E/15_run_baselines.py --cohort ADAPT                    # adaptive objects vs format checkers
+          python3 $E/15_run_baselines.py --corpus-source cam_metadata_extractor ;;   # camera corpus (Tab. Tools)
 live)     log "E7 live cascade"
           for MB in 50 200 500; do for P in P3 P5; do
             python3 $E/40_live_cascade.py --cohort PAIRED --policy $P --mbps $MB --workers 2 --alert-rule gif
