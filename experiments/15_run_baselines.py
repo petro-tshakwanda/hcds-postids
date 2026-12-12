@@ -48,19 +48,26 @@ def exiftool(path):
 
 
 def binwalk(path, exhaustive):
-    """Binwalk 3 writes its JSON results only to a file (--log FILE); '-' is not stdout."""
-    with tempfile.TemporaryDirectory() as td:
-        log = os.path.join(td, "b.json")
-        cmd = ["binwalk", "--quiet", "--log", log, path]
-        if exhaustive:
-            cmd.insert(1, "--search-all")
-        rc, _ = run(cmd)
-        if rc != 0 or not os.path.exists(log):
-            return "ERROR"
-        try:
-            res = json.load(open(log))
-        except ValueError:
-            return "ERROR"
+    """Binwalk 3 writes its JSON results only to a file (--log FILE); '-' is not stdout.
+    Under CPU contention Binwalk 3.1.0 sometimes exits 0 with "Analyzed 0 files" and writes no
+    log (none when the machine is otherwise idle). Binwalk therefore runs in its own serial pass
+    after the other tools (see the end of this script), and such a run is retried."""
+    res = None
+    for _ in range(5):
+        with tempfile.TemporaryDirectory() as td:
+            log = os.path.join(td, "b.json")
+            cmd = ["binwalk", "--quiet", "--log", log, path]
+            if exhaustive:
+                cmd.insert(1, "--search-all")
+            rc, _ = run(cmd)
+            if rc == 0 and os.path.exists(log):
+                try:
+                    res = json.load(open(log))
+                    break
+                except ValueError:
+                    pass
+    if res is None:
+        return "ERROR"
     offsets = [m["offset"] for a in res for m in a.get("Analysis", {}).get("file_map", [])]
     return 1 if any(o > 0 for o in offsets) else 0
 
@@ -89,7 +96,7 @@ def decide(o):
     native = adj if o["format"] == "JPEG" else (pngcheck(p) if o["format"] == "PNG" else gifsicle(p))
     return {"obs_id": o["obs_id"], "carrier_id": o["carrier_id"], "label": o["label"],
             "format": o["format"], "EXIF_PRESENCE": pres, "EXIF_ADJ": adj,
-            "BINWALK_DEF": binwalk(p, False), "BINWALK_EXH": binwalk(p, True), "NATIVE": native}
+            "BINWALK_DEF": None, "BINWALK_EXH": None, "NATIVE": native}
 
 
 ap = argparse.ArgumentParser()
@@ -117,6 +124,8 @@ if a.panel:
     obs = [o for o in obs if o["carrier_id"] in keep]
 with Pool(a.jobs) as pool:
     rows = pool.map(decide, obs, chunksize=8)
+for o, r in zip(obs, rows):                    # Binwalk alone, one file at a time (see binwalk())
+    r["BINWALK_DEF"], r["BINWALK_EXH"] = binwalk(o["path"], False), binwalk(o["path"], True)
 if a.corpus_source:
     from common import RESULTS
     write_csv(RESULTS / f"baselines_{a.corpus_source}.csv", rows)
