@@ -19,12 +19,12 @@ colour (`\renewcommand{\authorcheck}[1]{#1}`) only after every item is resolved.
 | All references cited in numerical order, no retracted reference | ordered by first citation; DOIs resolved (Retraction Watch check: see C.6) |
 | Data/code availability | Data and Code Availability section + public repository |
 | No "Lena" image | none used; corpora screened by file name |
-| AI-generated text disclosed in the Acknowledgment, naming the system and the sections | draft included (adjust, C.4) |
+| AI-generated text disclosed in the Acknowledgment, naming the system and the sections | done |
 
 ## B. Steps only the authors can take
 
 1. **Affiliations**: done (five authors, numbered by first appearance; Kasereka and Mulenda share affiliation 3). The University of Indianapolis address (affiliation 4) still has no postcode. Petro M. Tshakwanda and Harsh Kumar are listed as Senior Members, IEEE; confirm that no other author holds an IEEE grade.
-2. **Funding** (`\tfootnote`): state the funding, or write "This work received no external funding."
+2. **Funding**: done ("This work received no external funding.").
 3. **Biographies and photos**: done for all five authors (`paper/bio/*.jpg`, metadata removed). Several biographies give degrees without years (Tshakwanda, Kasereka's M.Sc. degrees, Kumar, Mulenda); IEEE style asks for the year of each degree. Mukinayi's photo was cropped to portrait format; the Kasereka photo is 300 × 375 px (300 dpi at 1 in, enough). At the final stage upload each photo as a separate file.
 4. **AI-use disclosure** (Acknowledgment): adjust the draft to your actual use. IEEE requires naming the AI system and citing the sections it affected.
 5. **ORCID iD** of the submitting author (required in ScholarOne); recommended for all authors.
