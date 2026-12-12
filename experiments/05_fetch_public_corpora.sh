@@ -37,16 +37,37 @@ if [[ $UPDATE -eq 1 || ! -s "$PLOCK" ]]; then
     echo "${e%%:*} $p $v" >> "$PLOCK"
   done
 fi
+# The image deletes apt's package lists to stay small: fetch them once before downloading.
+if [[ -z "$(ls -A /var/lib/apt/lists 2>/dev/null | grep -v -e '^lock$' -e '^partial$' || true)" ]]; then
+  echo "[ubuntu] apt-get update (package lists are not in the image)"
+  apt-get update -qq
+fi
+DLOCK="$LOCKDIR/ubuntu_debs.sha256"; touch "$DLOCK"
+fetch_deb() {   # $1 package  $2 version: archive first, then Launchpad's copy of that exact build
+  local pkg=$1 ver=$2 v=${2#*:} a
+  if apt-get download "$pkg=$ver" >/dev/null 2>&1; then ls -t "${pkg}"_*.deb | head -1; return 0; fi
+  for a in all amd64; do
+    if curl -fsSL -o "${pkg}_${v}_${a}.deb" \
+         "https://launchpad.net/ubuntu/+archive/primary/+files/${pkg}_${v}_${a}.deb"; then
+      echo "${pkg}_${v}_${a}.deb"; return 0
+    fi
+    rm -f "${pkg}_${v}_${a}.deb"
+  done
+  return 1
+}
 cd "$DEB"
 while read -r sid pkg ver; do
   [[ -z "$sid" || "$sid" == \#* ]] && continue
   if [[ ! -d "$RAW/$sid" ]]; then
     echo "[ubuntu] $sid <- $pkg=$ver"
-    apt-get download "$pkg=$ver" >/dev/null
-    f=$(ls -t "${pkg}"_*.deb | head -1)
+    f=$(fetch_deb "$pkg" "$ver") || { echo "ERROR: cannot download $pkg=$ver (archive and Launchpad)"; exit 1; }
     sha=$(sha256sum "$f" | cut -d' ' -f1)
+    want=$(awk -v s="$sid" '$1==s{print $4; exit}' "$DLOCK")
+    if [[ -n "$want" && "$want" != "$sha" ]]; then
+      echo "ERROR: $f SHA-256 $sha differs from the lock ($want)"; exit 1
+    fi
+    [[ -z "$want" ]] && echo "$sid $pkg $ver $sha" >> "$DLOCK"
     mkdir -p "$RAW/$sid" && dpkg-deb -x "$f" "$RAW/$sid"
-    echo "$sid $pkg $ver $sha" >> "$LOCKDIR/ubuntu_debs.sha256"
     rm -f "$f"
   fi
 done < "$PLOCK"
