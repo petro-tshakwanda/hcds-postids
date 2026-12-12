@@ -73,6 +73,9 @@ live)     log "E7 live cascade"
           for MB in 50 200 500; do for P in P3 P5; do
             python3 $E/40_live_cascade.py --cohort PAIRED --policy $P --mbps $MB --workers 2 --alert-rule gif
           done; done
+          for R in 2 3; do for P in P3 P5; do    # repetitions at the highest rate (article: 11 runs)
+            python3 $E/40_live_cascade.py --cohort PAIRED --policy $P --mbps 500 --workers 2 --alert-rule gif --rep $R
+          done; done
           python3 $E/40_live_cascade.py --cohort PAIRED --policy P5 --mbps 200 --workers 2 --alert-rule none ;;
 wave2)    log "second wave (v2.2)"
           bash $E/05b_fetch_wave2.sh
