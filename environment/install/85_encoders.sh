@@ -6,6 +6,9 @@
 set -euo pipefail
 LOCK="${1:-$(dirname "$0")/../../manifests/corpora/encoders.lock}"
 export DEBIAN_FRONTEND=noninteractive
+if awk 'NF && NF!=2{bad=1} END{exit !bad}' "$LOCK" || grep -qE '^[^ ]+ *$' "$LOCK"; then
+  echo "ERROR: $LOCK has a package without a version; restore it: git checkout -- manifests/corpora/encoders.lock"; exit 2
+fi
 apt-get update -q
 specs=(); while read -r p v; do [[ -n "$p" ]] && specs+=("$p=$v"); done < "$LOCK"
 # the shared library must match the tools, or apt picks a newer libheif1 and refuses the pins
