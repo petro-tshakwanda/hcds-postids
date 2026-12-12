@@ -30,7 +30,8 @@ log() { printf '\n==== [%s] %s\n' "$(date -u +%H:%M:%S)" "$*"; }
 
 for S in "${STAGES[@]}"; do case "$S" in
 corpora)  log corpora;  bash $E/05_fetch_public_corpora.sh ;;
-index)    log index;    python3 $E/07_generate_encoded.py && python3 $E/06_index_corpora.py ;;
+index)    log index;    python3 $E/07_generate_encoded.py
+          python3 $E/06_index_corpora.py ;;
 e1)       log "E1 benign corpus"
           python3 $E/10_benign_scan.py --policies v1 v2 --roles CONF DEV STRESS
           python3 $E/10_benign_scan.py --policies v21c --roles CONF DEV STRESS

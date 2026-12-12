@@ -40,11 +40,15 @@ def main():
     inputs = jpeg_inputs()
     if not inputs:
         sys.exit("no JPEG inputs: run 05_fetch_public_corpora.sh first")
+    # the encoders must be the locked versions (environment/install/85_encoders.sh), or the files differ
     lock = REPO / "manifests" / "corpora" / "encoders.lock"
-    with open(lock, "w") as fh:
-        for pkg in ("webp", "libheif-examples", "libheif-plugin-x265", "libheif-plugin-aomenc"):
-            v = subprocess.run(["dpkg-query", "-W", "-f=${Version}", pkg], capture_output=True, text=True).stdout
-            fh.write(f"{pkg} {v}\n")
+    want = dict(line.split() for line in lock.read_text().splitlines() if line.strip())
+    for pkg, ver in want.items():
+        have = subprocess.run(["dpkg-query", "-W", "-f=${Version}", pkg], capture_output=True, text=True).stdout
+        if have != ver:
+            sys.exit(f"encoder package {pkg}: installed {have or 'none'}, locked {ver}; "
+                     "run: bash environment/install/85_encoders.sh")
+    failed = 0
     for src, (ext, cmd) in ENCODERS.items():
         out = RAW / src
         out.mkdir(parents=True, exist_ok=True)
@@ -57,6 +61,9 @@ def main():
             r = subprocess.run(cmd(str(p), str(dst)), capture_output=True)
             ok += r.returncode == 0 and dst.exists()
         print(f"{src}: {ok}/{len(inputs)} encoded")
+        failed += len(inputs) - ok
+    if failed:
+        sys.exit(f"{failed} encodings failed")
 
 
 if __name__ == "__main__":

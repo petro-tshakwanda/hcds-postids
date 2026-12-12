@@ -196,6 +196,7 @@ PYTHONPATH=src HCDS_ADDON_POLICY=v22 HCDS_ADDON_MODE=block \
 | `apt` fails with HTTP 405 during the build | an HTTP proxy build argument was passed; pass only `https_proxy` |
 | `05b_fetch_wave2.sh` stops after a Git LFS file | media.githubusercontent.com is blocked; allow it, or copy the files listed in `git_sources_wave2.lock` by hand |
 | `index.csv` differs from `manifests/corpora/index.csv` | a mirror no longer serves an exact package version of `manifests/corpora/ubuntu_packages.lock`; fetch that version from snapshot.ubuntu.com into `/data/raw/` and re-run `index` |
+| `07_generate_encoded.py` stops with "encoder package … locked …" | the image predates `85_encoders.sh`: rebuild (`make image-offline`, a few minutes thanks to the layer cache) or run `bash environment/install/85_encoders.sh` once in the container |
 | `live` or `tls` fails with `Operation not permitted` | the container was started without `--network host --cap-add NET_ADMIN --cap-add NET_RAW`; use `make shell` |
 | TLS proxy returns 502 | the origin name does not resolve inside the container; the script uses 127.0.0.1, do not change it |
 | Suricata or Snort raises no event at all on PCAPs | check the positive control (`CONTROL=1`): it must flag every GIF object; if not, the PCAP shards are truncated (disk full) |
