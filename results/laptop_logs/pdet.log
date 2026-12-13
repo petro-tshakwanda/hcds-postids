@@ -1,0 +1,11 @@
+
+==== [21:10:37] detectable appends (PDET)
+PDET: 8000 appended objects, 2400 carriers, 100 controls
+PDET [v221]: 10500 observations, SUSPICIOUS=7903
+10500 flows in 6 PCAP shards -> /data/PDET/pcap
+== versions ==
+engines done -> /data/PDET/engines
+{'snort': 1238, 'suricata': 1434, 'zeek': 0, 'clamav': 50}
+composed 10500 observations
+
+==== [21:15:30] done

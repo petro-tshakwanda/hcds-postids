@@ -99,14 +99,7 @@ def video_coverage(buf: bytes) -> tuple[bool, float]:
             spc = _stsc(buf, _find(buf, s0, s1, [b"stsc"]), len(offs))
         except (struct.error, IndexError, ValueError):
             return has_video, 0.0
-        k = 0
-        for ci, off in enumerate(offs):
-            for _ in range(spc[ci]):
-                if k >= len(sizes):
-                    break
-                intervals.append((off, off + sizes[k]))
-                off += sizes[k]
-                k += 1
+        intervals += _sample_ranges(offs, spc, sizes)
     m0, m1 = mdat[0]
     covered = _union_len([(max(a, m0), min(b, m1)) for a, b in intervals if b > m0 and a < m1])
     return has_video, covered / max(1, m1 - m0)
@@ -115,21 +108,54 @@ def video_coverage(buf: bytes) -> tuple[bool, float]:
 def _stsz(buf, loc):
     if not loc:
         raise ValueError("no stsz")
-    p = loc[0][0]
+    p, be = loc[0]
     ss, cnt = struct.unpack(">II", buf[p + 4:p + 12])
-    if ss:
-        return [ss] * cnt
+    if ss:                                           # constant size: never expanded per sample
+        return ConstSizes(ss, cnt)
+    if p + 12 + 4 * cnt > be:
+        raise ValueError("stsz: count exceeds box")
     return list(struct.unpack(f">{cnt}I", buf[p + 12:p + 12 + 4 * cnt]))
+
+
+class ConstSizes:
+    """Sample sizes of a 'stsz' box with a constant sample_size (count can be large)."""
+    def __init__(self, size, count):
+        self.size, self.count = size, count
+
+    def __len__(self):
+        return self.count
+
+
+def _sample_ranges(offs, spc, sizes):
+    """Byte ranges of the samples of one track: O(chunks) for constant sizes, O(samples) otherwise
+    (the per-sample table is itself bounded by its box size)."""
+    out, k = [], 0
+    for ci, off in enumerate(offs):
+        n = min(spc[ci], len(sizes) - k)
+        if n <= 0:
+            break
+        if isinstance(sizes, ConstSizes):
+            out.append((off, off + n * sizes.size))
+        else:
+            for s in sizes[k:k + n]:
+                out.append((off, off + s))
+                off += s
+        k += n
+    return out
 
 
 def _chunk_offsets(buf, stco, co64):
     if stco:
-        p = stco[0][0]
+        p, be = stco[0]
         n, = struct.unpack(">I", buf[p + 4:p + 8])
+        if p + 8 + 4 * n > be:
+            raise ValueError("stco: count exceeds box")
         return list(struct.unpack(f">{n}I", buf[p + 8:p + 8 + 4 * n]))
     if co64:
-        p = co64[0][0]
+        p, be = co64[0]
         n, = struct.unpack(">I", buf[p + 4:p + 8])
+        if p + 8 + 8 * n > be:
+            raise ValueError("co64: count exceeds box")
         return list(struct.unpack(f">{n}Q", buf[p + 8:p + 8 + 8 * n]))
     raise ValueError("no chunk offsets")
 
@@ -137,13 +163,17 @@ def _chunk_offsets(buf, stco, co64):
 def _stsc(buf, loc, nchunks):
     if not loc:
         raise ValueError("no stsc")
-    p = loc[0][0]
+    p, be = loc[0]
     n, = struct.unpack(">I", buf[p + 4:p + 8])
+    if p + 8 + 12 * n > be:
+        raise ValueError("stsc: count exceeds box")
     ent = [struct.unpack(">III", buf[p + 8 + 12 * i:p + 20 + 12 * i]) for i in range(n)]
     out = []
     for i, (first, spc, _) in enumerate(ent):
-        last = ent[i + 1][0] - 1 if i + 1 < n else nchunks
-        out.extend([spc] * max(0, last - first + 1))
+        last = min(ent[i + 1][0] - 1 if i + 1 < n else nchunks, nchunks)   # never beyond the chunk count
+        out.extend([spc] * max(0, last - max(first, 1) + 1))
+        if len(out) >= nchunks:
+            break
     return (out + [0] * nchunks)[:nchunks]
 
 
@@ -189,6 +219,8 @@ def iloc_ranges(buf: bytes, meta_ps: int, meta_be: int, top_spans=()) -> list:
         else:
             count = _uint(buf[p:p + 4]); p += 4
         for _ in range(count):
+            if p > be:
+                raise ValueError("iloc overrun")
             p += 2 if ver < 2 else 4                        # item_ID
             method = 0
             if ver in (1, 2):
@@ -222,23 +254,18 @@ def _track_ranges(buf: bytes, moov_ps: int, moov_be: int) -> list:
         sizes = _stsz(buf, stsz) if stsz else _stz2_sizes(buf, stz2) if stz2 else []
         offs = _chunk_offsets(buf, _find(buf, s0, s1, [b"stco"]), _find(buf, s0, s1, [b"co64"]))
         spc = _stsc(buf, _find(buf, s0, s1, [b"stsc"]), len(offs))
-        k = 0
-        for ci, off in enumerate(offs):
-            for _ in range(spc[ci]):
-                if k >= len(sizes):
-                    break
-                out.append((off, off + sizes[k]))
-                off += sizes[k]
-                k += 1
+        out += _sample_ranges(offs, spc, sizes)
     return out
 
 
 def _stz2_sizes(buf, loc) -> list:
     """Compact sample sizes ('stz2', field size 4, 8 or 16 bits)."""
-    p = loc[0][0]
+    p, be = loc[0]
     fs = buf[p + 7]
     cnt = _uint(buf[p + 8:p + 12])
-    raw = buf[p + 12:]
+    if fs not in (4, 8, 16) or p + 12 + (cnt * fs + 7) // 8 > be:
+        raise ValueError("stz2: count exceeds box")
+    raw = buf[p + 12:be]
     if fs == 16:
         return [_uint(raw[2 * i:2 * i + 2]) for i in range(cnt)]
     if fs == 8:
@@ -283,6 +310,13 @@ def _fragment_ranges(buf: bytes, moof_start: int, moof_ps: int, moof_be: int, tr
                 off = base + int.from_bytes(buf[q:q + 4], "big", signed=True); q += 4
             if rflags & 0x04:
                 q += 4
+            per = 4 * bin(rflags & 0xF00).count("1")      # bytes per sample entry
+            if (per and q + n * per > rbe) or (not per and (n > MAX_SAMPLES or n * dsize > len(buf))):
+                raise ValueError("trun: sample count exceeds box or file")
+            if not per:                                    # n contiguous samples of the default size
+                if n * dsize:
+                    out.append((off, off + n * dsize))
+                continue
             for _ in range(n):
                 if rflags & 0x100:
                     q += 4
@@ -332,20 +366,42 @@ def referenced_ranges(buf: bytes, top: list, errors: list | None = None, file_me
         except (struct.error, IndexError, ValueError) as exc:
             errors.append(f"{t.decode(errors='replace')}: {exc}")
             continue
-    return out
+    return merge_ranges(out)
+
+
+def merge_ranges(ranges: list) -> list:
+    """Sorted union of non-empty [a, b) ranges (one pass after sorting: O(R log R))."""
+    out = []
+    for a, b in sorted(r for r in ranges if r[1] > r[0]):
+        if out and a <= out[-1][1]:
+            if b > out[-1][1]:
+                out[-1][1] = b
+        else:
+            out.append([a, b])
+    return [tuple(r) for r in out]
 
 
 def unreferenced_nonzero(buf: bytes, start: int, end: int, ranges: list) -> int:
-    """Number of non-zero bytes of buf[start:end] that no range covers."""
-    iv = sorted((max(a, start), min(b, end)) for a, b in ranges if b > start and a < end)
+    """Number of non-zero bytes of buf[start:end] that no range covers. `ranges` must be the output
+    of merge_ranges (sorted, disjoint); only the ranges that overlap [start, end) are visited."""
+    import bisect
+    i = max(0, bisect.bisect_right(ranges, (start, float("inf"))) - 1)
     pos, bad = start, 0
-    for a, b in iv + [(end, end)]:
-        if a > pos:
-            seg = buf[pos:a]
-            bad += len(seg) - seg.count(0)
-        pos = max(pos, b)
+    while i < len(ranges) and ranges[i][0] < end:
+        a, b = max(ranges[i][0], start), min(ranges[i][1], end)
+        if b > start:
+            if a > pos:
+                seg = buf[pos:a]
+                bad += len(seg) - seg.count(0)
+            pos = max(pos, b)
+        i += 1
+    if end > pos:
+        seg = buf[pos:end]
+        bad += len(seg) - seg.count(0)
     return bad
 
+
+MAX_SAMPLES = 1 << 24        # samples of one 'trun' without per-sample fields (all of default size)
 
 TOP_LEVEL_4CC = {b"ftyp", b"etyp", b"styp", b"meta", b"moov", b"moof", b"mfra", b"mdat", b"idat", b"free",
                  b"skip", b"wide", b"uuid", b"sidx", b"ssix", b"emsg", b"prft", b"pdin", b"sefd"}

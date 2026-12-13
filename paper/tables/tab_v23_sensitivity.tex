@@ -1,0 +1,35 @@
+\begin{table}[t]
+\centering
+\caption{Sensitivity of the Hand-Set Constants (Benign CONF/CONF2 and All Attack Cohorts of the Affected Formats)}
+\label{tab:sensitivity}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrrr}
+\toprule
+Constant & Value & Ben. FP & Ben. \ind & Att. \sus & Att. \ind & Att. adm. \\
+\midrule
+$\tau$ (bytes) & 0 & 23 & 7 & 1{,}562 & 209 & 383 \\
+$\tau$ (bytes) & 16 & 19 & 11 & 1{,}558 & 213 & 383 \\
+$\tau$ (bytes) & 32 & 17 & 13 & 1{,}555 & 216 & 383 \\
+$\tau$ (bytes) & 64$^\ast$ & 17 & 13 & 1{,}552 & 219 & 383 \\
+$\tau$ (bytes) & 128 & 17 & 13 & 1{,}549 & 222 & 383 \\
+$\tau$ (bytes) & 256 & 17 & 13 & 1{,}546 & 225 & 383 \\
+$\tau$ (bytes) & 1024 & 17 & 13 & 1{,}546 & 225 & 383 \\
+$\tau$ (bytes) & $2^{20}$ & 15 & 15 & 1{,}544 & 227 & 383 \\
+Padding boxes & 0 & 119 & 12 & 1{,}845 & 217 & 92 \\
+Padding boxes & 1 & 24 & 12 & 1{,}662 & 219 & 273 \\
+Padding boxes & 2$^\ast$ & 17 & 13 & 1{,}552 & 219 & 383 \\
+Padding boxes & 4 & 17 & 13 & 1{,}550 & 219 & 385 \\
+Padding boxes & 8 & 17 & 13 & 1{,}550 & 219 & 385 \\
+Micro-trailer $n$ & 0 & 110 & 78 & 2{,}098 & 858 & 854 \\
+Micro-trailer $n$ & 4 & 67 & 78 & 2{,}022 & 858 & 930 \\
+Micro-trailer $n$ & 8 & 67 & 78 & 1{,}950 & 858 & 1{,}002 \\
+Micro-trailer $n$ & 16$^\ast$ & 67 & 78 & 1{,}788 & 858 & 1{,}164 \\
+Micro-trailer $n$ & 32 & 67 & 78 & 1{,}788 & 858 & 1{,}164 \\
+Micro-trailer $n$ & 64 & 67 & 78 & 1{,}788 & 858 & 1{,}164 \\
+Micro-trailer $n$ & 256 & 67 & 78 & 1{,}788 & 858 & 1{,}164 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\columnwidth}{\raggedright $^\ast$ value of the final policy. Attacks: PAIRED, PAIRED2, ADAPT and ADAPT2 objects of the affected formats (HEIF and MP4 for $\tau$ and padding boxes, JPEG for micro-trailers).}
+\end{table}

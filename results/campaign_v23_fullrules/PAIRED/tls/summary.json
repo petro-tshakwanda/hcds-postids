@@ -1,0 +1,54 @@
+{
+ "objects": 2000,
+ "carriers": 1000,
+ "tls": "TLSv1.3",
+ "direct": {
+  "n": 2000,
+  "p50_ms": 0.202,
+  "p95_ms": 0.584,
+  "p99_ms": 1.73,
+  "mean_ms": 0.28,
+  "intact": 2000,
+  "status_200": 2000,
+  "status_403": 0
+ },
+ "engines_on_tls": {
+  "suricata_fileinfo": 0,
+  "suricata_tls_sessions": 1,
+  "suricata_http": 0,
+  "suricata_alerts": 0,
+  "zeek_files": 0,
+  "zeek_ssl": 1,
+  "zeek_http": 0
+ },
+ "proxy": {
+  "n": 2000,
+  "p50_ms": 1.295,
+  "p95_ms": 2.437,
+  "p99_ms": 5.703,
+  "mean_ms": 1.496,
+  "intact": 2000,
+  "status_200": 2000,
+  "status_403": 0
+ },
+ "proxy_hcds": {
+  "n": 2000,
+  "p50_ms": 1.374,
+  "p95_ms": 2.882,
+  "p99_ms": 6.86,
+  "mean_ms": 1.636,
+  "intact": 2000,
+  "status_200": 2000,
+  "status_403": 0
+ },
+ "proxy_block": {
+  "n": 2000,
+  "p50_ms": 1.414,
+  "p95_ms": 2.733,
+  "p99_ms": 5.697,
+  "mean_ms": 1.632,
+  "intact": 1008,
+  "status_200": 1008,
+  "status_403": 992
+ }
+}

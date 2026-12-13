@@ -50,16 +50,22 @@ def fmt_of(data: bytes):
     return None
 
 
+WAVE = int(os.environ.get("HCDS_WAVE", "2"))       # 3: third wave (raw3, index_wave3.csv; v2.3)
+if WAVE == 3:
+    RAW2, DEV2 = DATA / "raw3", set()
+
+
 def role_of(src, rel):
     if STRESS_RE.search(rel):
-        return "STRESS2"
-    return "DEV2" if src in DEV2 else "CONF2"
+        return f"STRESS{WAVE}"
+    return f"DEV{WAVE}" if src in DEV2 else f"CONF{WAVE}"
 
 
 def main():
-    wave1 = {r["sha256"] for r in csv.DictReader(open(REPO / "manifests" / "corpora" / "index.csv"))}
+    earlier = ["index.csv"] + (["index_wave2.csv"] if WAVE == 3 else [])
+    wave1 = {r["sha256"] for f in earlier for r in csv.DictReader(open(REPO / "manifests" / "corpora" / f))}
     seen, rows, dropped = set(), [], 0
-    for src in sorted(p.name for p in RAW2.iterdir() if p.is_dir()):
+    for src in sorted(p.name for p in RAW2.iterdir() if p.is_dir() and not p.name.startswith("_")):
         for root, _, files in os.walk(RAW2 / src):
             for fn in sorted(files):
                 p = Path(root) / fn
@@ -79,18 +85,18 @@ def main():
                 rel = str(p.relative_to(RAW2))
                 rows.append({"sha256": h, "source": src, "role": role_of(src, rel), "format": f,
                              "size": len(data), "relpath": rel})
-    out = REPO / "manifests" / "corpora" / "index_wave2.csv"
+    out = REPO / "manifests" / "corpora" / f"index_wave{WAVE}.csv"
     with open(out, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
     s = Counter((r["source"], r["role"], r["format"]) for r in rows)
-    with open(out.with_name("index_wave2_summary.csv"), "w", newline="") as fh:
+    with open(out.with_name(f"index_wave{WAVE}_summary.csv"), "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["source", "role", "format", "files"])
         for (src, role, f), n in sorted(s.items()):
             w.writerow([src, role, f, n])
-    print(f"{len(rows)} unique wave-2 files ({dropped} already in wave 1, dropped)")
+    print(f"{len(rows)} unique wave-{WAVE} files ({dropped} already in earlier waves, dropped)")
     for k, v in sorted(Counter((r["role"], r["format"]) for r in rows).items()):
         print(k, v)
 

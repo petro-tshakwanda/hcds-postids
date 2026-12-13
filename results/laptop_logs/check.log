@@ -1,0 +1,11 @@
+ruleset_mode: full
+frozen_utc: 2026-12-12T20:24:25Z
+clamav_db: Build time: 12 Dec 2026 06:27 +0000 Version: 28209 
+gpac 2.2.1+dfsg1-3.1build2
+jhove 1.28.0+dfsg2-2
+qpdf 11.9.0-1.1ubuntu0.1
+frozen final policy v221: source cacc265a6b4dea97 OK
+........................................................................ [ 86%]
+...........                                                              [100%]
+83 passed in 0.20s
+/dev/nvme0n1p9  398G  316G   62G  84% /data

@@ -14,7 +14,7 @@
 3 & Host & \path|make shell| \; (= \path|docker run --rm -it --network host --cap-add NET_ADMIN --cap-add NET_RAW -v $PWD:/work -v $PWD/data:/data -w /work hcds-postids:2.2 bash|) & Container shell & -- \\
 4 & Container & \path|python3 -m pytest -q tests && make smoke| & 74 unit tests; pipeline on synthetic files & 2 min \\
 5 & Container & \path|bash experiments/reproduce_all.sh corpora index| & 165{,}833 first-wave files (pinned) & 60 min \\
-6 & Container & \path|bash experiments/reproduce_all.sh e1| & E1: Tab.~\ref{tab:benign}, Fig.~\ref{fig:sources} & 20 min \\
+6 & Container & \path|bash experiments/reproduce_all.sh e1| & E1: Tab.~\ref{tab:benign}, Fig.~S2 & 20 min \\
 7 & Container & \path|bash experiments/reproduce_all.sh cohorts hcds| & E2, E5, E6: Tabs.~\ref{tab:paired}, \ref{tab:trunc}, \ref{tab:adaptive} & 15 min \\
 8 & Container & \path|bash experiments/reproduce_all.sh e4 cap cost| & E4, Prop.~\ref{prop:capacity}: Tabs.~\ref{tab:ablation}, \ref{tab:capacity}, \ref{tab:cost} & 90 min \\
 9 & Container & \path|bash experiments/reproduce_all.sh pcaps engines| & E3: Tab.~\ref{tab:engines} & 15 min--4 h \\

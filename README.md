@@ -67,7 +67,7 @@ macro or a table and the manuscript only `\input`s them.
 ## Repository layout
 
 ```
-src/hcds/            HCD-S: policies v1, v2 (frozen), v2.1c (post hoc), v2.2 (frozen), v2.2.1 (post hoc)
+src/hcds/            HCD-S: policies v1, v2 (frozen), v2.1c (post hoc), v2.2 (frozen), v2.2.1 (FINAL, frozen)
   policy.py          every rule is a switch; presets V1, V2, V21C, V22, V221
   jpeg png gif webp heif pdf tiff mp4 isobmff sef .py    format parsers and validators
   adjudicate.py      decision rule (Eq. 4, Algorithm 1); cli.py: `hcds --policy v22 scan FILE`
@@ -90,9 +90,9 @@ docs/                guides; docs/index.md is the paper page published with GitH
 | `v2` | frozen 2026-12-07 | + WebP, HEIF/AVIF, PDF | all first-wave confirmatory results |
 | `v21c` | post hoc (first wave) | as v2 | MPF, zero padding, 0xD9; **confirmed** on the second wave |
 | `v22` | frozen 2026-12-11 | + TIFF, MP4 | reference coverage, bounded SEF/GPAC/NHW grammars; source in `manifests/frozen_src_v22.tar.gz` |
-| `v221` | post hoc (second wave) | as v2.2 | truncation abstention only for registered box types |
+| `v221` | **final**, frozen 2026-12-12 (release 2.3.0) | as v2.2 | truncation abstention only for registered box types; defined post hoc after wave 2, pre-registered before wave 3; source in `manifests/frozen_src_v221.tar.gz` |
 
-`hcds --policy v22 scan FILE...` prints one JSON line per file; `from hcds.adjudicate import adjudicate`.
+`hcds --policy v221 scan FILE...` prints one JSON line per file; `from hcds.adjudicate import adjudicate`.
 
 ## Requirements
 
@@ -110,3 +110,21 @@ of the article is the "Lena" test image.
 ## Citation
 
 See `CITATION.cff`.
+
+## Release 2.3.0: answer to the co-author review
+
+`docs/RESPONSE_MATRIX.md` answers each comment. New stages of `experiments/reproduce_all.sh`:
+
+| Stage | Script | Output | Answers |
+|---|---|---|---|
+| `robust` | `37_robust_stats.py` | `results/robust/` | per-source FPR, source bootstrap, LOSO, worst source, policy × format, McNemar/Holm, latency CIs |
+| `limits` | `38_limits.py` | `results/limits/` | cost vs size to 1 GiB, threshold sensitivity, overload queue, value of P5 |
+| `fuzz` | `39_fuzz.py` | `results/fuzz/` | 10^6 mutated inputs per format (crash, time, determinism) |
+| `validators` | `15b_validators.py` | `results/validators/` | JHOVE, qpdf, MP4Box, tiffinfo on the same files |
+| `pdet` | `18_make_detectable.py` … | `$HCDS_DATA/PDET/` | EICAR, PE header, campaign replicas; engines with rules |
+| `wave3` | `05c_fetch_wave3.py` … | `results/benign_wave3/` | third wave from real producers, frozen v2.2.1 only |
+| `summary` | `53_summarize_laptop.py` | `results/engines_full/`, `results/benign_wave3/summary.json` | recovery against each engine's own misses |
+| `report` | `50_report.py`, `50b_report_v23.py` | `paper/` | every table and number |
+
+The runs that need the rule servers and the wave-3 sources are in `docs/LAPTOP_RUNS.md` (one command: `bash experiments/54_laptop_runs.sh` in the container, after `bash environment/preflight_v23.sh` on the host).
+`python3 experiments/44_regression.py` re-adjudicates every stored object and must print `TOTAL DIFFERENCES: 0`.

@@ -1,0 +1,10 @@
+#separator \x09
+#set_separator	,
+#empty_field	(empty)
+#unset_field	-
+#path	known_services
+#open	2026-12-12-02-30-11
+#fields	ts	host	port_num	port_proto	service
+#types	time	addr	port	enum	set[string]
+1797042584.688188	127.0.0.1	8443	tcp	SSL
+#close	2026-12-12-02-30-11

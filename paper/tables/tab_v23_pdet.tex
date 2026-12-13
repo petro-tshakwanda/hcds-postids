@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\centering
+\caption{Detectable Payloads and Replicas of Documented Trailer Layouts: Engines With Full Rule Sets and HCD-S v2.2.1, \% Flagged}
+\label{tab:pdet}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr}
+\toprule
+Payload class & Objects & Snort & Suricata & ClamAV & Any engine & HCD-S & Abst. \\
+\midrule
+EICAR test string & 2{,}400 & 0.0 & 0.3 & 0.0 & 0.3 & 98.9 & 26 \\
+PE header stub & 2{,}400 & 0.0 & 16.7 & 0.0 & 16.7 & 98.9 & 26 \\
+Base64 in BaseStart-/-BaseEnd & 800 & 100.0 & 99.5 & 0.0 & 100.0 & 98.4 & 13 \\
+Base64 with `@' for `A' & 400 & 0.0 & 0.0 & 0.0 & 0.0 & 98.8 & 5 \\
+Reversed Base64 & 400 & 100.0 & 0.0 & 0.0 & 100.0 & 98.8 & 5 \\
+ZIP archive after IEND & 400 & 0.0 & 0.0 & 0.0 & 0.0 & 98.0 & 8 \\
+JavaScript after IEND & 400 & 0.0 & 0.0 & 0.0 & 0.0 & 98.0 & 8 \\
+PHP after EOI & 400 & 0.0 & 43.0 & 0.0 & 43.0 & 98.8 & 5 \\
+Second JPEG after EOI & 400 & 0.0 & 0.0 & 0.0 & 0.0 & 98.8 & 5 \\
+\midrule
+EICAR alone (control) & 50 & 0.0 & 0.0 & 100.0 & 100.0 & 0.0 & 50 \\
+PE header alone (control) & 50 & 76.0 & 100.0 & 0.0 & 100.0 & 0.0 & 50 \\
+Carriers (benign) & 2{,}400 & 0.0 & 0.3 & 0.0 & 0.3 & 0.2 & 24 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\textwidth}{\raggedright Payloads appended to PAIRED carriers of six formats (replicas: JPEG and PNG carriers); replicas reproduce the layout of published campaigns with inert content (Section~\ref{subsec:realworld}). Engines: Snort~3 with the Community rules, Suricata~8 with Emerging Threats Open, ClamAV with the official database (versions in the package); Zeek raised no alert on any object. Any engine: at least one of the four. HCD-S: \sus; Abst.: \ind\ by HCD-S. Controls: the payload transferred alone, without a carrier. On carriers, every flag is a false positive.}
+\end{table*}

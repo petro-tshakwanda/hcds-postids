@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{Mutation Fuzzing of the Final Implementation (Policy v2.2.1)}
+\label{tab:fuzz}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr}
+\toprule
+Format & Inputs & Errors & Slow & Non-det. & Max ms & Max ms/MiB \\
+\midrule
+GIF & 1{,}000{,}000 & 0 & 0 & 0 & 85.3 & 85.3 \\
+HEIF & 1{,}000{,}000 & 0 & 0 & 0 & 81.5 & 81.5 \\
+JPEG & 1{,}000{,}000 & 0 & 0 & 0 & 21.5 & 17.2 \\
+MP4 & 1{,}000{,}000 & 0 & 0 & 0 & 74.0 & 14.0 \\
+PDF & 1{,}000{,}000 & 0 & 0 & 0 & 7.1 & 7.1 \\
+PNG & 1{,}000{,}000 & 0 & 0 & 0 & 8.4 & 8.4 \\
+TIFF & 1{,}000{,}000 & 0 & 0 & 0 & 22.4 & 9.5 \\
+WebP & 1{,}000{,}000 & 0 & 0 & 0 & 3.5 & 3.5 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\columnwidth}{\raggedright Inputs mutate benign seeds of each format with nine operators (bit flips, byte runs, length-field overwrites, truncation, duplication and splicing). Errors: exceptions or status other than OK. Slow: more than $\max(250\,\mathrm{ms},250\,\mathrm{ms/MiB})$. Non-det.: different decision on re-run (1\% sample).}
+\end{table}

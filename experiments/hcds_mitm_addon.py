@@ -4,6 +4,10 @@
 Environment:
   HCDS_ADDON_MODE   observe (default): add the header X-HCDS-Decision and forward;
                     block: replace a SUSPICIOUS response by 403 (inline enforcement)
+                    block_strict: also block INDETERMINATE (abstention counted as an alert)
+  HCDS_ADDON_MAX_BYTES  largest body adjudicated (default 268435456 = 256 MiB); larger bodies follow
+                    HCDS_ADDON_OVERLOAD: closed (default; reported INDETERMINATE/SIZE_LIMIT and, in a
+                    blocking mode, replaced by 403) or open (forwarded with X-HCDS-Decision: NOT_ADJUDICATED)
   HCDS_ADDON_POLICY policy name (default v2)
   HCDS_ADDON_OUT    CSV of (url, sha256, decision, reason, adjudication ms)
 Only response bodies whose Content-Type is image/*, video/mp4 or application/pdf are adjudicated.
@@ -20,6 +24,9 @@ from hcds.policy import get
 POL = get(os.environ.get("HCDS_ADDON_POLICY", "v2"))
 MODE = os.environ.get("HCDS_ADDON_MODE", "observe")
 OUT = os.environ.get("HCDS_ADDON_OUT")
+MAX_BYTES = int(os.environ.get("HCDS_ADDON_MAX_BYTES", str(256 << 20)))
+OVERLOAD = os.environ.get("HCDS_ADDON_OVERLOAD", "closed")
+BLOCK = {"block": {"SUSPICIOUS"}, "block_strict": {"SUSPICIOUS", "INDETERMINATE"}}.get(MODE, set())
 TYPES = ("image/", "video/mp4", "application/pdf")
 
 
@@ -34,16 +41,21 @@ class HCDS:
         ct = flow.response.headers.get("content-type", "")
         if not ct.startswith(TYPES) or flow.response.content is None:
             return
-        t0 = time.perf_counter()
-        r = adjudicate_bytes(flow.response.content, flow.request.path, POL)
-        ms = (time.perf_counter() - t0) * 1e3
-        flow.response.headers["X-HCDS-Decision"] = r.decision or "ERROR"
+        if len(flow.response.content) > MAX_BYTES:          # overload policy for oversized objects
+            decision, reason, sha, ms = (("INDETERMINATE", "SIZE_LIMIT") if OVERLOAD == "closed"
+                                         else ("NOT_ADJUDICATED", "SIZE_LIMIT")) + ("", 0.0)
+        else:
+            t0 = time.perf_counter()
+            r = adjudicate_bytes(flow.response.content, flow.request.path, POL)
+            ms = (time.perf_counter() - t0) * 1e3
+            decision, reason, sha = r.decision or "ERROR", r.reason, r.sha256
+        flow.response.headers["X-HCDS-Decision"] = decision
         if self.w:
-            self.w.writerow([flow.request.path, r.sha256, r.decision, r.reason, f"{ms:.3f}"])
+            self.w.writerow([flow.request.path, sha, decision, reason, f"{ms:.3f}"])
             self.fh.flush()
-        if MODE == "block" and r.decision == "SUSPICIOUS":
-            flow.response = http.Response.make(403, b"blocked by HCD-S: " + r.reason.encode(),
-                                               {"Content-Type": "text/plain", "X-HCDS-Decision": "SUSPICIOUS"})
+        if decision in BLOCK:
+            flow.response = http.Response.make(403, b"blocked by HCD-S: " + reason.encode(),
+                                               {"Content-Type": "text/plain", "X-HCDS-Decision": decision})
 
     def done(self):
         if self.fh:

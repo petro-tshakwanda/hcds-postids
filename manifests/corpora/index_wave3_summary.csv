@@ -1,0 +1,11 @@
+source,role,format,files
+w3_archive,CONF3,MP4,225
+w3_archive,CONF3,TIFF,149
+w3_archive,STRESS3,MP4,2
+w3_archive,STRESS3,TIFF,1
+w3_commons,CONF3,JPEG,638
+w3_commons,STRESS3,JPEG,2
+w3_govdocs,CONF3,GIF,350
+w3_govdocs,CONF3,JPEG,971
+w3_govdocs,CONF3,PDF,2534
+w3_govdocs,CONF3,PNG,41

@@ -1,0 +1,9 @@
+== versions ==
+
+   ,,_     -*> Snort++ <*-
+  o"  )~   Version 3.12.2.0
+   ''''    By Martin Roesch & The Snort Team
+           http://snort.org/contact#team
+This is Suricata version 8.0.7 RELEASE
+zeek version 8.0.10
+ClamAV 1.5.4/28209/Sat Dec 12 06:27:29 2026

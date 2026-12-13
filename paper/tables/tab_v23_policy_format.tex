@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\caption{Every Policy on Every Format (Attacks: PAIRED and PAIRED2; Benign: CONF and Third-Party CONF2), \%}
+\label{tab:policyformat}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l rr rr rr rrrr}
+\toprule
+Format & \multicolumn{2}{c}{v2} & \multicolumn{2}{c}{v2.2} & \multicolumn{2}{c}{\textbf{v2.2.1}} & Att. & Ben. & Abst. & FPR$_\bot$ \\
+\midrule
+ & TPR & FPR & TPR & FPR & TPR & FPR &  &  &  &  \\
+JPEG & 97.9 & 0.99 & 97.9 & 0.48 & 97.9 & 0.48 & 1{,}810 & 14{,}054 & 38 & 1.03 \\
+PNG & 97.9 & 0.01 & 97.9 & 0.01 & 97.9 & 0.01 & 1{,}600 & 79{,}921 & 33 & 0.23 \\
+GIF & 99.2 & 0.00 & 99.2 & 0.00 & 99.2 & 0.00 & 1{,}600 & 35{,}697 & 12 & 0.03 \\
+WebP & 98.0 & 0.00 & 98.0 & 0.00 & 98.0 & 0.00 & 400 & 1{,}044 & 8 & 0.77 \\
+HEIF & 99.8 & 1.75 & 35.6 & 0.24 & 99.8 & 0.24 & 444 & 1{,}259 & 1 & 0.40 \\
+PDF & 100.0 & 0.00 & 100.0 & 0.00 & 100.0 & 0.00 & 400 & 4{,}778 & 0 & 0.10 \\
+TIFF & 0.0 & 0.00 & 94.1 & 2.33 & 94.1 & 2.33 & 443 & 43 & 26 & 39.53 \\
+MP4 & 0.0 & 0.00 & 35.9 & 8.19 & 98.7 & 8.19 & 471 & 171 & 6 & 14.62 \\
+\midrule
+\textbf{All} & 86.0 & 0.12 & 90.2 & 0.07 & 98.3 & 0.07 & 7{,}168 & 136{,}967 & 124 & 0.29 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\textwidth}{\raggedright TPR and FPR in \%. Att./Ben.: attack and benign objects; Abst.: abstentions on attacks under v2.2.1; FPR$_\bot$: FPR of v2.2.1 when every abstention counts as an alert. v2 cannot parse TIFF or MP4 (it abstains on them). v2.2.1 is the final policy; see Section~\ref{subsec:final} for its status.}
+\end{table*}

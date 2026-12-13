@@ -15,9 +15,11 @@ from pathlib import Path
 from common import ROOT, SEED, read_csv, write_csv
 
 REPO = Path(__file__).resolve().parents[1]
-RAW2 = ROOT / "raw2"
-idx = [r for r in read_csv(REPO / "manifests" / "corpora" / "index_wave2.csv") if r["role"] == "CONF2"]
-key = lambda r: hashlib.sha256(f"{SEED}|wave2|{r['sha256']}".encode()).hexdigest()
+import os
+WAVE = int(os.environ.get("HCDS_WAVE", "2"))       # 3: PAIRED3 from CONF3 (v2.3)
+RAW2 = ROOT / f"raw{WAVE}"
+idx = [r for r in read_csv(REPO / "manifests" / "corpora" / f"index_wave{WAVE}.csv") if r["role"] == f"CONF{WAVE}"]
+key = lambda r: hashlib.sha256(f"{SEED}|wave{WAVE}|{r['sha256']}".encode()).hexdigest()
 
 
 def write(cohort, rows):
@@ -32,6 +34,12 @@ def write(cohort, rows):
     print(cohort, len(out))
 
 
+if WAVE == 3:                                       # every format, at most 400 carriers per format
+    rows3 = []
+    for f in sorted({r["format"] for r in idx}):
+        rows3 += sorted((r for r in idx if r["format"] == f), key=key)[:400]
+    write("PAIRED3", rows3)
+    raise SystemExit
 write("PAIRED2", [r for r in idx if r["format"] in ("JPEG", "HEIF", "TIFF", "MP4")])
 adapt = []
 for f, n in (("HEIF", 44), ("TIFF", 150), ("MP4", 150)):

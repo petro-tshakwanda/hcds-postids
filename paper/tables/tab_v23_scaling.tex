@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Cost Against File Size (Synthetic Files, Policy v2.2.1, One Core)}
+\label{tab:scaling}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrrr}
+\toprule
+Format & Slope & Max MiB & ms & MiB/s & Peak MiB & Slope$_r$ & MiB/s$_r$ \\
+\midrule
+JPEG & 1.03 & 1,028 & 1{,}430 & 719 & 0.0 & 1.14 & 511 \\
+PNG & 1.06 & 1,024 & 909 & 1{,}127 & 0.1 & 1.12 & 654 \\
+GIF & 1.09 & 106 & 188 & 561 & 122.3 & 1.16 & 379 \\
+PDF & 1.03 & 1,024 & 1{,}163 & 880 & 0.0 & 1.12 & 367 \\
+TIFF & 1.02 & 256 & 201 & 1{,}272 & 0.0 & 1.09 & 682 \\
+MP4 & 1.07 & 1,025 & 2{,}262 & 453 & 1{,}024.1 & 1.06 & 649 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\columnwidth}{\raggedright Slope: exponent $b$ of a log--log fit $t\propto N^b$ over files of 64\,KiB and more ($b=1$: linear). Body: the file itself grows; $r$: a 4\,KiB carrier followed by a growing appended residue. Peak MiB: peak memory allocated by the adjudicator at the largest size.}
+\end{table}

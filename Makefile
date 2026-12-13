@@ -1,6 +1,6 @@
 # Convenience targets. `image`, `image-offline` and `shell` run on the HOST; every other target
 # runs INSIDE the container opened by `make shell` (see README, section 3).
-IMAGE ?= hcds-postids:2.2
+IMAGE ?= hcds-postids:2.3
 DATA  ?= $(PWD)/data
 
 .PHONY: image image-offline shell versions test smoke reproduce report verify analytic clean

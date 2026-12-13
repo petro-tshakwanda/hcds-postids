@@ -99,10 +99,19 @@ def main():
     sur = subprocess.Popen(cmd, shell=True, stdout=open(out / "suricata.out", "w"), stderr=subprocess.STDOUT,
                            preexec_fn=os.setsid)
     eve = out / "eve.json"
-    for _ in range(600):                                   # wait for the engine to be ready
+    # wait for the engine to be ready: loading tens of thousands of rules (full ET Open) can take minutes
+    t_load, started = time.time(), False
+    while time.time() - t_load < float(os.environ.get("HCDS_LIVE_START_S", "900")):
         if (out / "suricata.log").exists() and "Engine started" in (out / "suricata.log").read_text(errors="ignore"):
+            started = True; break
+        if sur.poll() is not None:
             break
-        time.sleep(0.1)
+        time.sleep(0.5)
+    if not started:
+        os.killpg(os.getpgid(sur.pid), signal.SIGKILL) if sur.poll() is None else None
+        sh(f"ip link del {a.iface}a 2>/dev/null || true")
+        raise SystemExit(f"Suricata did not start; see {out / 'suricata.out'} and {out / 'suricata.log'}")
+    print(f"Suricata ready after {time.time() - t_load:.0f} s", flush=True)
     time.sleep(1.0)
 
     pool = ProcessPoolExecutor(a.workers, initializer=_winit, initargs=(a.hcds_policy,))
@@ -168,7 +177,10 @@ def main():
     cpu_orch = time.process_time() - t_cpu0
     cpu_sur = proc_cpu(sur_pid)
     os.killpg(os.getpgid(sur.pid), signal.SIGTERM)
-    sur.wait(timeout=60)
+    try:                                # with a large rule set, Suricata's shutdown can take minutes
+        sur.wait(timeout=float(os.environ.get("HCDS_LIVE_STOP_S", "600")))
+    except subprocess.TimeoutExpired:
+        os.killpg(os.getpgid(sur.pid), signal.SIGKILL); sur.wait()
     ru = lambda: (lambda r: r.ru_utime + r.ru_stime)(resource.getrusage(resource.RUSAGE_CHILDREN))
     before = ru()                       # reaped children so far: Suricata, tcpreplay, ip
     pool.shutdown()

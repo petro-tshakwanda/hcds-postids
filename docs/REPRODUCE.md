@@ -35,7 +35,7 @@ nproc; free -g                                   # >= 2 cores, >= 8 GiB
 ```bash
 git clone https://github.com/petro-tshakwanda/hcds-postids.git
 cd hcds-postids
-git checkout v2.2.0          # the tag of the submitted article
+git checkout v2.3.0          # the tag of the revised article (v2.2.0: first submission)
 mkdir -p data                # all corpora and derived objects go here (never committed)
 ```
 

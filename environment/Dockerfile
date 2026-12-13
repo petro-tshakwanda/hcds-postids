@@ -3,9 +3,9 @@
 # Every tool is compiled from its official, version-pinned GitHub tag (environment/install/versions.env).
 #
 # Build on the host, from the repository root (first build takes 1-3 h, mostly Zeek and Suricata):
-#     docker build -t hcds-postids:2.0 -f environment/Dockerfile .
+#     docker build -t hcds-postids:2.3 -f environment/Dockerfile .
 # Offline / restricted-network variant (no snort.org, Emerging Threats or ClamAV access):
-#     docker build --build-arg RULESET=bundled -t hcds-postids:2.0 -f environment/Dockerfile .
+#     docker build --build-arg RULESET=bundled -t hcds-postids:2.3 -f environment/Dockerfile .
 FROM ubuntu:24.04
 ARG RULESET=full
 ARG JOBS=
@@ -32,6 +32,8 @@ COPY environment/install/80_extras.sh /opt/install/
 RUN /opt/install/80_extras.sh
 COPY environment/install/85_encoders.sh manifests/corpora/encoders.lock /opt/install/
 RUN /opt/install/85_encoders.sh /opt/install/encoders.lock
+COPY environment/install/90_validators.sh /opt/install/
+RUN /opt/install/90_validators.sh
 COPY environment/requirements.txt /tmp/requirements.txt
 RUN python3 -m venv /opt/venv && pip install --no-cache-dir -r /tmp/requirements.txt
 COPY . /work

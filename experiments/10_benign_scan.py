@@ -43,7 +43,7 @@ def main():
     ap.add_argument("--policies", nargs="+", default=["v1", "v2"])
     ap.add_argument("--roles", nargs="+", default=["CONF", "DEV", "STRESS"])
     ap.add_argument("--jobs", type=int, default=os.cpu_count())
-    ap.add_argument("--wave", type=int, default=1, choices=(1, 2),
+    ap.add_argument("--wave", type=int, default=1, choices=(1, 2, 3),
                     help="2: second-wave corpora (index_wave2.csv, $HCDS_DATA/raw2, results/benign_wave2)")
     a = ap.parse_args()
     index, raw, out_dir = INDEX, RAW, RESULTS / "benign"
@@ -51,6 +51,10 @@ def main():
         index, raw, out_dir = INDEX.with_name("index_wave2.csv"), RAW.with_name("raw2"), RESULTS / "benign_wave2"
         if a.roles == ["CONF", "DEV", "STRESS"]:
             a.roles = ["CONF2", "DEV2", "STRESS2"]
+    if a.wave == 3:
+        index, raw, out_dir = INDEX.with_name("index_wave3.csv"), RAW.with_name("raw3"), RESULTS / "benign_wave3"
+        if a.roles == ["CONF", "DEV", "STRESS"]:
+            a.roles = ["CONF3", "STRESS3"]
     rows = [r for r in read_csv(index) if r["role"] in a.roles]
     out_dir.mkdir(parents=True, exist_ok=True)
     for name in a.policies:

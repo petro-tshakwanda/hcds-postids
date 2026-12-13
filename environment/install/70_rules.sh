@@ -17,7 +17,20 @@ if [ "$RULESET" = "full" ]; then
   tar -xzf /tmp/s3c.tgz -C /tmp && cp /tmp/snort3-community-rules/snort3-community.rules "$R/snort/"
   suricata-update --suricata-version "$SURICATA_VER" --no-test --no-reload -o "$R/suricata" \
                   --data-dir /var/lib/suricata
-  freshclam --datadir=/var/lib/clamav --stdout
+  # ClamAV is built from source (40_clamav.sh), which installs no freshclam.conf: write a minimal one.
+  # DatabaseOwner root: the image has no "clamav" user for freshclam to switch to.
+  cat > "$R/freshclam.conf" <<'CONF'
+DatabaseDirectory /var/lib/clamav
+DatabaseMirror database.clamav.net
+DatabaseOwner root
+UpdateLogFile /dev/null
+LogTime yes
+ConnectTimeout 60
+ReceiveTimeout 300
+CONF
+  cp "$R/freshclam.conf" /usr/local/etc/freshclam.conf 2>/dev/null || true
+  freshclam --config-file="$R/freshclam.conf" --datadir=/var/lib/clamav --stdout
+  ls /var/lib/clamav/*.c?d >/dev/null   # fail the build if no database arrived
   echo "clamav_db: $(sigtool --info /var/lib/clamav/daily.c?d 2>/dev/null | grep -E '^(Version|Build time)' | tr '\n' ' ')" >> "$LOCK"
 else
   : > "$R/snort/snort3-community.rules"

@@ -69,7 +69,8 @@ V1 = replace(V2, policy_id="HCDS-FROZEN-1.0.0", jpeg_motion_deep_bmff=False, jpe
 V21C = replace(V2, policy_id="HCDS-2.1-candidate", jpeg_mpf=True, jpeg_zero_pad=True, jpeg_micro_d9=True)
 V22 = replace(V21C, policy_id="HCDS-2.2.0", bmff_ref_coverage=True, bmff_truncation_abstain=True,
               bmff_xmp_uuid=True, heif_sefd=True, tiff=True, mp4=True)
-V221 = replace(V22, policy_id="HCDS-2.2.1-candidate", bmff_truncation_known_types=True)
+# v2.2.1 was a post hoc candidate after wave 2; it is the FINAL policy since release 2.3.0 (manifests/FROZEN.lock).
+V221 = replace(V22, policy_id="HCDS-2.2.1", bmff_truncation_known_types=True)
 POLICIES = {"v1": V1, "v2": V2, "v21c": V21C, "v22": V22, "v221": V221}
 
 

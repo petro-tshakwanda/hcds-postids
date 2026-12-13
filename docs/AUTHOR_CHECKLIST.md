@@ -38,7 +38,9 @@ colour (`\renewcommand{\authorcheck}[1]{#1}`) only after every item is resolved.
 13. **Supplementary material** (optional): the reproduction guide (`docs/REPRODUCE.md`) may be uploaded as a PDF; a video, if any, ≤ 100 MB.
 14. **Reviewers**: ScholarOne asks for suggested and, optionally, opposed reviewers; prepare names, institutions and e-mails without conflicts of interest.
 15. **Cover letter**: state novelty (capacity-bounded adjudication, two-wave frozen confirmation, TLS evaluation) and that the work is not under review elsewhere.
-16. **Post hoc rules**: v2.1c and v2.2.1 are reported as post hoc; keep that wording if you edit the results.
+16. **Post hoc rules**: v2.1c is post hoc; v2.2.1 was defined post hoc after wave 2 and is the FINAL policy, frozen on 2026-12-12 before wave 3. Keep that wording if you edit the results.
+17. **Switches**: `\fullrules` and `\wavethree` (in `paper/numbers_v23.tex`) are set by `50b_report_v23.py`; never set them by hand.
+18. **Supplementary PDF**: build `paper/supp.tex` after `main.tex` (it refers to the main labels) and upload it as supplementary material.
 
 ## C. Repository
 

@@ -21,3 +21,16 @@ policy_v22: HCDS-2.2.0 {'policy_id': 'HCDS-2.2.0', 'png_crc_check': True, 'jpeg_
 regression_check_v22: with this code, policies v2 and v2.1c give the same decision and reason code as before on every wave-1 file (0 differences).
 design_note_v22: the last two design changes before the freeze (an ISO-BMFF media box that no reference touches is never "small inconsistency"; MP4 ignores item locations of a file-level 'meta') came from the threat analysis on synthetic carriers (tests/test_v22.py, 17_make_adaptive2.py), not from corpus data. The design-check outputs in results/design_v22/ equal the frozen v2.2 decisions on all 165,833 wave-1 files and all 282 DEV2 files (0 differences).
 post_hoc_v221: HCDS-2.2.1-candidate = v2.2 + bmff_truncation_known_types, defined AFTER the PAIRED2 results of v2.2 were seen (appended text was read as an oversized box header -> abstention). It is reported as post hoc only; on CONF2 benign files its decisions are identical to v2.2.
+
+# ---- FINAL policy v2.2.1 (pre-registration before the third wave)
+# Declared the final policy after the review of the second submission. The implementation below (release 2.3.0)
+# adds only resource bounds found by fuzzing (ISO-BMFF sample tables, 'trun', merged reference ranges); a
+# regression check (experiments/44_regression.py) gives 0 differences in decision and reason code on every
+# stored object of every policy and cohort (wave 1: 165,833 files; wave 2: 1,824 files; all cohorts).
+# Frozen BEFORE any third-wave file (Govdocs1, Wikimedia Commons, Internet Archive) was fetched or adjudicated.
+# experiments/36_locks.py --check-frozen v221 refuses to run the wave-3 stage if src/hcds/*.py differ.
+frozen_final_utc: 2026-12-12T18:57:31Z
+final_policy: v221 HCDS-2.2.1
+hcds_version_final: 2.3.0
+source_sha256_final: cacc265a6b4dea97cb59c1aa455d5ba803c9a4ca256ddb10e6903f025d50f8fb
+frozen_src_archive: manifests/frozen_src_v221.tar.gz

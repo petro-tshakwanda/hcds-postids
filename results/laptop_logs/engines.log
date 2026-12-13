@@ -1,0 +1,44 @@
+
+==== [20:32:01] engines (rules: ruleset_mode: full)
+== versions ==
+engines done -> /data/PAIRED/engines
+{'snort': 8, 'suricata': 18, 'zeek': 0, 'clamav': 0}
+composed 12000 observations
+== versions ==
+engines done -> /data/BG/engines
+{'snort': 18, 'suricata': 8, 'zeek': 0, 'clamav': 0}
+composed 22200 observations
+== versions ==
+engines done -> /data/TRUNC/engines
+{'snort': 0, 'suricata': 0, 'zeek': 0, 'clamav': 0}
+composed 4800 observations
+== versions ==
+engines done -> /data/PAIRED/engines_control
+{'snort': 3208, 'suricata': 3218, 'zeek': 3200, 'clamav': 0}
+composed 12000 observations
+== versions ==
+engines done -> /data/BG/engines_control
+{'snort': 8018, 'suricata': 8008, 'zeek': 8000, 'clamav': 0}
+composed 22200 observations
+HCDS           TPR 98.7500 [98.4356, 99.0156]  FPR 0.3000 [0.1779, 0.4737]  PCR 98.4333 [98.0862, 98.7322]  cov 98.767
+MIN_PT         TPR 98.7500 [98.4356, 99.0156]  FPR 0.3167 [0.1908, 0.4941]  PCR 98.4333 [98.0862, 98.7322]  cov 98.775
+P1             TPR 0.0667 [0.0182, 0.1706]  FPR 0.0667 [0.0182, 0.1706]  PCR 0.0000 [0.0000, 0.0615]  cov 100.000
+P4             TPR 0.0333 [0.0040, 0.1204]  FPR 0.0167 [0.0004, 0.0928]  PCR 0.0167 [0.0004, 0.0928]  cov 99.967
+P5             TPR 98.7833 [98.4726, 99.0451]  FPR 0.3500 [0.2168, 0.5345]  PCR 98.4167 [98.0679, 98.7171]  cov 98.800
+POST_snort     TPR 98.7833 [98.4726, 99.0451]  FPR 0.3500 [0.2168, 0.5345]  PCR 98.4167 [98.0679, 98.7171]  cov 98.800
+POST_suricata  TPR 98.7500 [98.4356, 99.0156]  FPR 0.4333 [0.2833, 0.6343]  PCR 98.3000 [97.9401, 98.6118]  cov 98.767
+POST_zeek      TPR 98.7500 [98.4356, 99.0156]  FPR 0.3000 [0.1779, 0.4737]  PCR 98.4333 [98.0862, 98.7322]  cov 98.767
+POST_any       TPR 98.7833 [98.4726, 99.0451]  FPR 0.4833 [0.3239, 0.6934]  PCR 98.2833 [97.9219, 98.5967]  cov 98.800
+R_FN[snort] = 5923/5996 = 98.7825 [98.4716, 99.0445]
+R_FN[suricata] = 5915/5990 = 98.7479 [98.4330, 99.0139]
+R_FN[zeek] = 5925/6000 = 98.7500 [98.4356, 99.0156]
+{'reference': 'HCDS', 'method': 'MIN_PT', 'b10': 0, 'b01': 0, 'p_exact': 1.0, 'dPCR': '0.000 [0.000, 0.000]', 'dTPR': '0.000 [0.000, 0.000]', 'dBER': '0.000 [0.000, 0.000]', 'p_holm': 1.0}
+{'reference': 'HCDS', 'method': 'P1', 'b10': 5906, 'b01': 0, 'p_exact': 0.0, 'dPCR': '98.433 [98.117, 98.733]', 'dTPR': '98.683 [98.383, 98.967]', 'dBER': '1.450 [1.150, 1.767]', 'p_holm': 0.0}
+{'reference': 'HCDS', 'method': 'P4', 'b10': 5905, 'b01': 0, 'p_exact': 0.0, 'dPCR': '98.417 [98.083, 98.717]', 'dTPR': '98.717 [98.417, 98.983]', 'dBER': '1.467 [1.167, 1.783]', 'p_holm': 0.0}
+{'reference': 'HCDS', 'method': 'P5', 'b10': 1, 'b01': 0, 'p_exact': 1.0, 'dPCR': '0.017 [0.000, 0.050]', 'dTPR': '-0.033 [-0.083, 0.000]', 'dBER': '-0.017 [-0.050, 0.000]', 'p_holm': 1.0}
+{'reference': 'HCDS', 'method': 'POST_snort', 'b10': 1, 'b01': 0, 'p_exact': 1.0, 'dPCR': '0.017 [0.000, 0.050]', 'dTPR': '-0.033 [-0.083, 0.000]', 'dBER': '-0.017 [-0.050, 0.000]', 'p_holm': 1.0}
+{'reference': 'HCDS', 'method': 'POST_suricata', 'b10': 8, 'b01': 0, 'p_exact': 0.0078125, 'dPCR': '0.133 [0.050, 0.233]', 'dTPR': '0.000 [0.000, 0.000]', 'dBER': '-0.133 [-0.233, -0.050]', 'p_holm': 0.0390625}
+{'reference': 'HCDS', 'method': 'POST_zeek', 'b10': 0, 'b01': 0, 'p_exact': 1.0, 'dPCR': '0.000 [0.000, 0.000]', 'dTPR': '0.000 [0.000, 0.000]', 'dBER': '0.000 [0.000, 0.000]', 'p_holm': 1.0}
+{'reference': 'HCDS', 'method': 'POST_any', 'b10': 9, 'b01': 0, 'p_exact': 0.00390625, 'dPCR': '0.150 [0.067, 0.250]', 'dTPR': '-0.033 [-0.083, 0.000]', 'dBER': '-0.150 [-0.250, -0.067]', 'p_holm': 0.0234375}
+
+==== [21:06:51] done

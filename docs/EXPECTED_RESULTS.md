@@ -52,3 +52,26 @@ The full list of numbers is in `results/key_numbers.json` (written by `50_report
 | tls | add-on vs offline decisions | 100 % agreement |
 | tls | block mode: appended / benign files blocked | 990 / 1,000; 2 / 1,000 |
 | tls | adjudication P50 / P99; client P50 direct, proxy, proxy + HCD-S (hardware-dependent) | 0.044 / 1.43 ms; 0.28, 1.98, 2.02 ms |
+
+## Release 2.3.0 (review response)
+
+| Stage | Quantity | Expected |
+|---|---|---|
+| regression | `44_regression.py`, every policy and cohort | TOTAL DIFFERENCES: 0 |
+| robust | wave-1 CONF, v2.2.1: FP / FPR / file CI / source CI | 70 / 0.051 % / 0.040–0.065 % / 0.003–0.183 % (bootstrap, seed 1) |
+| robust | worst source wave 1, v2.2.1 | cam_metadata_extractor 61 / 892 (6.84 %) |
+| robust | CONF2 third-party vs generated, v2.2.1 | 22 / 515 (4.27 %) vs 0 / 700 |
+| robust | all attacks (PAIRED + PAIRED2), v2.2.1: TPR / abstentions / explicit misses | 98.27 % / 124 / 0 |
+| robust | same with abstention as alert: TPR / FPR | 100 % / 0.29 % |
+| pdet | EICAR + PE + replicas (8,000), v2.2.1: flagged / abstained / admitted | 7,899 / 101 / 0 |
+| validators | MP4Box on appended MP4 / third-party benign MP4 | 99.6 % / 19.30 % |
+| validators | qpdf --check on appended PDF / benign PDF | 51.0 % / 5.02 % |
+| fuzz | 10^6 inputs per format, final code | 0 errors, 0 slow, 0 non-deterministic |
+| tests | `pytest -q tests` | 83 passed |
+| laptop: engines, full rules | PDET, any engine TPR / R_FN / composed FPR | 22.25 % / 98.73 % / 0.252 % |
+| laptop: engines, full rules | appended EICAR flagged by ClamAV | 0 / 2,400 (EICAR alone: 50 / 50) |
+| laptop: wave 3 | appended derivatives TPR / explicit misses | 99.04 % (1,565) / 0 |
+| laptop: wave 3 | benign FPR overall / Govdocs1 / Commons cameras / Archive MP4 | 2.97 % / 0.51 % / 16.93 % / 7.56 % |
+| laptop: live, full ET rules | 11 reps at 500 Mbps: dropped packets / P99 range | 0 / 83.1–93.6 ms |
+
+Rule snapshots differ by date: engine numbers obtained with other rule sets will differ; HCD-S numbers must match exactly.

@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Standard Validators and HCD-S v2.2.1 on the Same Appended and Benign Files}
+\label{tab:validators}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrrrrr}
+\toprule
+Format & Tool & Appended & TPR$_t$ & TPR$_H$ & Benign & FPR$_t$ & Strict$_t$ & FPR$_H$ \\
+\midrule
+HEIF & MP4Box & 44 & 97.7 & 99.8 & 1{,}259 & 0.48 & -- & 0.24 \\
+PDF & JHOVE & 400 & 50.8 & 100.0 & 4{,}778 & 1.03 & 8.69 & 0.00 \\
+PDF & \texttt{qpdf --check} & 400 & 51.0 & 100.0 & 4{,}778 & 5.02 & -- & 0.00 \\
+TIFF & JHOVE & 443 & 3.8 & 94.1 & 43 & 39.53 & 67.44 & 2.33 \\
+TIFF & \texttt{tiffinfo} & 443 & 7.7 & 94.1 & 43 & 79.07 & -- & 2.33 \\
+MP4 & MP4Box & 471 & 99.6 & 98.7 & 171 & 19.30 & -- & 8.19 \\
+\bottomrule
+\end{tabular*}
+\par\vspace{2pt}\parbox{\columnwidth}{\raggedright TPR: share of appended files (PAIRED for PDF, PAIRED2 otherwise) that the tool reports as malformed (JHOVE: not well-formed; MP4Box: an ISO-file diagnostic; \texttt{tiffinfo}, \texttt{qpdf}: an error or warning). FPR: the same on the benign CONF and third-party CONF2 files. Strict: JHOVE reports anything other than well-formed and valid. Subscript $t$: the tool; $H$: HCD-S v2.2.1 (\sus), whose TPR covers all appended files of the format (Table~\ref{tab:policyformat}). Rates in \%.}
+\end{table}

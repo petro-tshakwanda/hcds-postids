@@ -17,27 +17,23 @@ Corresponding author: Petro M. Tshakwanda (pmushidi@unm.edu) · *IEEE Access*, s
 [**Reproduction guide**](https://github.com/petro-tshakwanda/hcds-postids/blob/main/docs/REPRODUCE.md) ·
 [**Expected results**](https://github.com/petro-tshakwanda/hcds-postids/blob/main/docs/EXPECTED_RESULTS.md) ·
 [**Datasets**](https://github.com/petro-tshakwanda/hcds-postids/blob/main/docs/DATASETS.md) ·
-[**Release v2.2.0**](https://github.com/petro-tshakwanda/hcds-postids/releases/tag/v2.2.0)
+[**Release v2.3.0**](https://github.com/petro-tshakwanda/hcds-postids/releases/tag/v2.3.0)
 
 ## Abstract
 
-Attackers hide payloads after the logical end of image, video, and document files, which still
-open normally and often raise no intrusion detection alert. Flagging every residue fails, because
-cameras and encoders add benign trailers. We present HCD-S, a deterministic adjudicator that
-resolves the logical end of JPEG, PNG, GIF, WebP, HEIF/AVIF, PDF, TIFF, and MP4 files, using the
-last byte the file's own references use when a format has no end marker, and decides whether the
-residue is clean, legitimate, suspicious, or indeterminate. Every admitted trailer grammar has a
-proven finite capacity. Re-inspecting only files that an upstream detector did not flag provably
-cannot lower sensitivity and adds at most the adjudicator's own false-positive rate. Rules were
-frozen before confirmation. On 136,452 held-out files the false-positive rate was 0.092%, and on a
-second wave of 1,215 files from 11 independent sources it was 1.81%; the camera rules proposed
-after the first wave cut camera-JPEG false positives by 75%. HCD-S detected 98.75% of 6,000
-appended files without an explicit miss. Adaptive adversaries who know the policy were confined to
-bounded codes, abstention induction, or forged references that place data inside the file's
-declared content. Snort 3, Suricata, and Zeek raised no alert on appended files, and composition
-recovered 98.75% of these misses. Over TLS, the engines reconstructed no file, whereas a
-decrypting proxy running HCD-S blocked 990 of 1,000 appended files, adding 0.044 ms per file.
-A public package reproduces every number.
+Recent campaigns hide Base64-encoded executables, archives and scripts after the logical end of
+JPEG and PNG files, which still open normally. Flagging every such residue fails, because cameras
+and encoders add benign trailers. This engineering study presents HCD-S, a deterministic
+adjudicator for JPEG, PNG, GIF, WebP, HEIF/AVIF, PDF, TIFF and MP4 files. One final policy, frozen
+before a pre-registered third wave, detected 98.27% of 7,168 appended files and 99.04% of 1,565
+appends to third-wave files, with no outright miss. Its false-positive rate was 0.051% on 136,452
+held-out files (0.003–0.183% when sources are resampled) and 0.51% on 3,896 government documents,
+but 16.93% on originals from 16 camera models, three of which caused most errors. With full rule
+sets, Snort 3, Suricata, Zeek and ClamAV together flagged 22.25% of appended EICAR strings,
+executable headers and campaign replicas; HCD-S recovered 98.73% of their misses. A public package
+reproduces every number.
+
+[Supplementary material (PDF)](assets/hcds-postids-supplementary.pdf)
 
 ## How it works
 
@@ -55,13 +51,15 @@ ISO-BMFF files, the last byte that the file's own references use), and adjudicat
 
 ## Key results
 
-| | Result |
+| | Result (final policy v2.2.1) |
 |---|---|
-| Benign held-out corpus (136,452 files, frozen policy v2) | false-positive rate 0.092% |
-| Second wave (1,215 files, 11 independent producers, frozen v2.2) | false-positive rate 1.81%; TIFF 0.23%, MP4 2.97% |
-| Appended payloads (6,000 pairs) | 98.75% detected, no explicit miss |
-| Snort 3 / Suricata / Zeek on appended files | no alert; Post-IDS composition recovered 98.75% |
-| Encrypted transport (TLS 1.3) | engines see no file; HCD-S in a decrypting proxy blocked 990 / 1,000 at 0.044 ms per file |
+| Appended files, 8 formats (7,168) | 98.27% detected, 124 abstentions, no explicit miss |
+| Wave-1 held-out benign files (136,452 from 28 sources) | FPR 0.051%; source-bootstrap CI 0.003–0.183%; worst source 6.84% |
+| Wave-2 third-party benign files (515) / generated (700) | FPR 4.27% / 0% |
+| EICAR, PE header, replicas of 7 documented campaigns (8,000) | 98.74% flagged, 0 admitted |
+| Fuzzing (10^6 inputs per format) | 0 failures after 3 defects fixed |
+| Engines with full rule sets on EICAR, PE and campaign replicas | engines 22.25%; HCD-S recovers 98.73% of their misses |
+| Third wave, pre-registered (1,565 appends; 4,908 benign) | 99.04% detected; FPR 0.51% documents, 16.93% camera originals |
 
 ![False positives and abstentions by source](assets/fig_benign_by_source.png)
 

@@ -28,6 +28,7 @@ if [[ "$CONTROL" == 1 ]]; then
   SNORT_EXTRA=(-R "$CFG/snort/control.rules"); ZEEK_EXTRA=(-s "$CFG/zeek/control.sig")
 fi
 cp "$RULES/RULES.lock" "$OUT/RULES.lock" 2>/dev/null || true
+rm -f "$OUT/clamav/DISABLED"          # a marker left by an earlier run without a ClamAV database
 
 for P in "$DATA"/pcap/*.pcap; do
   S=$(basename "$P" .pcap)

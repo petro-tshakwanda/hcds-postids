@@ -1,0 +1,9 @@
+Info: conf-yaml-loader: Configuration node 'af-packet' redefined.
+Info: conf-yaml-loader: Configuration node 'outputs' redefined.
+Info: conf-yaml-loader: Configuration node 'stats' redefined.
+Info: conf-yaml-loader: Configuration node 'app-layer' redefined.
+Info: conf-yaml-loader: Configuration node 'stream' redefined.
+i: suricata: This is Suricata version 8.0.7 RELEASE running in SYSTEM mode
+i: threads: Threads created -> W: 22 FM: 1 FR: 1   Engine started.
+i: suricata: Signal Received.  Stopping engine.
+i: device: hcds0b: packets: 1813335, drops: 0 (0.00%), invalid chksum: 0

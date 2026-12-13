@@ -37,6 +37,7 @@ GPAC_TAG = re.compile(rb"IsoMedia File Produced (?:with|by) GPAC(?: \d{1,2}\.\d{
                       rb"(?:-rev\d{1,5})?(?:-g[0-9a-f]{7,10})?(?:-[A-Za-z]{1,8})?)?\x00*\Z")
 NHW_TAG = re.compile(rb"NHW_\d{4}\Z")          # 8-byte 'mdat' written by the Nokia HEIF reference writer
 SMALL_INCONSISTENCY = 64   # unreferenced non-zero bytes per media box that lead to abstention, not a decision
+MAX_PADDING_BOXES = 2      # 'free'/'skip'/'wide' boxes admitted per file (more: boundary)
 STRUCTURAL = {b"etyp", b"ftyp", b"meta", b"moov", b"moof", b"mfra", b"styp", b"sidx", b"emsg", b"prft", b"pdin", b"ssix"}
 
 
@@ -88,7 +89,7 @@ def parse_bmff_v22(data: bytes, pol: Policy, kind: str, required: set) -> Parse:
                 inconsistent += bad
         elif t in (b"free", b"skip", b"wide"):
             pads += 1
-            if pads > 2 or (data[ps:be].strip(b"\x00") and not GPAC_TAG.match(data[ps:be])):
+            if pads > MAX_PADDING_BOXES or (data[ps:be].strip(b"\x00") and not GPAC_TAG.match(data[ps:be])):
                 return Parse(ParseState.C, st, f"{P}_NONZERO_OR_EXCESS_PADDING_BOX")
         elif t == b"uuid" and pol.bmff_xmp_uuid and data[ps:ps + 16] == XMP_UUID \
                 and data[ps + 16:ps + 64].lstrip().startswith((b"<?xpacket", b"<x:xmpmeta")):
@@ -118,7 +119,7 @@ def parse(data: bytes, pol: Policy = V2) -> Parse:
             return Parse(ParseState.C, start, "HEIF_UNEXPECTED_TOP_LEVEL_BOX", {"meta": seen_meta})
         if t in (b"free", b"skip"):
             pads += 1
-            if pads > 2 or data[ps:be].strip(b"\x00"):
+            if pads > MAX_PADDING_BOXES or data[ps:be].strip(b"\x00"):
                 return Parse(ParseState.C, start, "HEIF_NONZERO_OR_EXCESS_PADDING_BOX", {"meta": seen_meta})
         if t == b"mdat":
             mdats += 1

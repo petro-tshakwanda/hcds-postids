@@ -1,0 +1,5 @@
+ruleset_mode: full
+frozen_utc: 2026-12-12T20:24:25Z
+clamav_db: Build time: 12 Dec 2026 06:27 +0000 Version: 28209 
+snort3-community.rules: enabled_rules=4045 sha256=10d5f12371a21438a4f63ed7fc10b1bd2b01a1d5f691413834678be568df5faa
+suricata.rules: enabled_rules=53737 sha256=f58a0334c6293d62bcf6691b846d9f33fc6d103482255aa5f0c7f808aef069b2

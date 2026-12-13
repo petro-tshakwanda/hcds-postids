@@ -1,0 +1,20 @@
+[228248 - Suricata-Main] 2026-12-12 02:29:47 Notice: suricata: This is Suricata version 8.0.7 RELEASE running in USER mode
+[228248 - Suricata-Main] 2026-12-12 02:29:47 Info: cpu: CPUs/cores online: 22
+[228248 - Suricata-Main] 2026-12-12 02:29:47 Info: suricata: Setting engine mode to IDS mode by default
+[228248 - Suricata-Main] 2026-12-12 02:29:47 Info: exception-policy: master exception-policy set to: auto
+[228248 - Suricata-Main] 2026-12-12 02:29:47 Info: suricata: Preparing unexpected signal handling
+[228248 - Suricata-Main] 2026-12-12 02:29:47 Info: logopenfile: fast output device (regular) initialized: fast.log
+[228248 - Suricata-Main] 2026-12-12 02:29:47 Info: logopenfile: eve-log output device (regular) initialized: eve.json
+[228248 - Suricata-Main] 2026-12-12 02:29:47 Info: logopenfile: stats output device (regular) initialized: stats.log
+[228248 - Suricata-Main] 2026-12-12 02:29:47 Warning: detect: No rule files match the pattern /var/lib/suricata/rules/suricata.rules
+[228248 - Suricata-Main] 2026-12-12 02:29:47 Warning: detect: 1 rule files specified, but no rules were loaded!
+[228248 - Suricata-Main] 2026-12-12 02:29:47 Info: threshold-config: Threshold config parsed: 0 rule(s) found
+[228248 - Suricata-Main] 2026-12-12 02:29:47 Info: detect: 0 signatures processed. 0 are IP-only rules, 0 are inspecting packet payload, 0 inspect application layer, 0 are decoder event only
+[228249 - RX#01] 2026-12-12 02:29:47 Info: pcap: Starting file run for /data/PAIRED/tls/direct.pcap
+[228248 - Suricata-Main] 2026-12-12 02:29:47 Notice: threads: Threads created -> RX: 1 W: 22 FM: 1 FR: 1   Engine started.
+[228249 - RX#01] 2026-12-12 02:29:47 Info: checksum: No packets with invalid checksum, assuming checksum offloading is NOT used
+[228249 - RX#01] 2026-12-12 02:29:47 Info: pcap: pcap file /data/PAIRED/tls/direct.pcap end of file reached (pcap err code 0)
+[228248 - Suricata-Main] 2026-12-12 02:29:47 Notice: suricata: Signal Received.  Stopping engine.
+[228248 - Suricata-Main] 2026-12-12 02:29:47 Info: suricata: time elapsed 0.170s
+[228249 - RX#01] 2026-12-12 02:29:47 Notice: pcap: read 1 file, 21399 packets, 179490676 bytes
+[228248 - Suricata-Main] 2026-12-12 02:29:47 Info: counters: Alerts: 0

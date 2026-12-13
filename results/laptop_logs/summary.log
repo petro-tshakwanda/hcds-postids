@@ -1,0 +1,95 @@
+
+==== [03:51:30] summaries of the network runs (engines with full rules, wave 3)
+cohort   engine  n_attack  n_benign   tpr0  fpr0  native_neg  recovered    rfn  rfn_lo  rfn_hi  tpr_post  fpr_post
+  PDET    snort      8000     24600 15.000 0.073        6800       6717 98.779  98.489  99.027    98.962     0.187
+  PDET suricata      8000     24600 17.200 0.065        6624       6540 98.732  98.432  98.987    98.950     0.191
+  PDET     zeek      8000     24600  0.000 0.000        8000       7899 98.738  98.468  98.971    98.738     0.126
+  PDET   clamav      8000     24600  0.000 0.000        8000       7899 98.738  98.468  98.971    98.738     0.126
+  PDET      any      8000     24600 22.250 0.138        6220       6141 98.730  98.420  98.993    99.012     0.252
+PAIRED    snort      6000     28200  0.067 0.078        5996       5923 98.783  98.472  99.045    98.783     0.223
+PAIRED suricata      6000     28200  0.167 0.057        5990       5915 98.748  98.433  99.014    98.750     0.216
+PAIRED     zeek      6000     28200  0.000 0.000        6000       5925 98.750  98.436  99.016    98.750     0.160
+PAIRED   clamav      6000     28200  0.000 0.000        6000       5925 98.750  98.436  99.016    98.750     0.160
+PAIRED      any      6000     28200  0.233 0.135        5986       5913 98.780  98.469  99.043    98.783     0.280
+{
+ "WthreeN": "4{,}908",
+ "WthreeNsrc": "3",
+ "WthreeFP": "146",
+ "WthreeFPR": "2.97",
+ "WthreeFPRCI": "2.52--3.49",
+ "WthreeAbst": "15",
+ "WthreeNclusters": "400",
+ "WthreeBoot": "1.12--6.58",
+ "WthreeWorst": "w3\\_commons/Sony\\_DSC-RX100",
+ "WthreeWorstFPR": "92.50",
+ "WthreeNArchive": "374",
+ "WthreeFPRArchive": "4.81",
+ "WthreeNCommons": "638",
+ "WthreeFPRCommons": "16.93",
+ "WthreeNGovdocs": "3{,}896",
+ "WthreeFPRGovdocs": "0.51",
+ "WthreeNGif": "350",
+ "WthreeFPRGif": "0.00",
+ "WthreeNJpeg": "1{,}609",
+ "WthreeFPRJpeg": "7.33",
+ "WthreeNMpFour": "225",
+ "WthreeFPRMpFour": "7.56",
+ "WthreeNPdf": "2{,}534",
+ "WthreeFPRPdf": "0.39",
+ "WthreeNPng": "41",
+ "WthreeFPRPng": "0.00",
+ "WthreeNTiff": "149",
+ "WthreeFPRTiff": "0.67",
+ "WthreePairN": "1{,}565",
+ "WthreeTPR": "99.04",
+ "WthreeTPRCI": "98.42--99.46",
+ "WthreeMiss": "0"
+}
+
+==== [03:51:32] done
+
+cohort,engine,n_attack,n_benign,tpr0,fpr0,native_neg,recovered,rfn,rfn_lo,rfn_hi,tpr_post,fpr_post
+PDET,snort,8000,24600,15.0,0.07317073170731707,6800,6717,98.77941176470588,98.48911465892812,99.0266678422995,98.96249999999999,0.18699186991869918
+PDET,suricata,8000,24600,17.2,0.06504065040650406,6624,6540,98.73188405797102,98.43236100592301,98.9872745710606,98.95,0.1910569105691057
+PDET,zeek,8000,24600,0.0,0.0,8000,7899,98.7375,98.46803544499517,98.9705286861807,98.7375,0.12601626016260165
+PDET,clamav,8000,24600,0.0,0.0,8000,7899,98.7375,98.46803544499517,98.9705286861807,98.7375,0.12601626016260165
+PDET,any,8000,24600,22.25,0.13821138211382114,6220,6141,98.72990353697749,98.41956175994247,98.9931982643529,99.0125,0.2520325203252033
+PAIRED,snort,6000,28200,0.06666666666666667,0.07801418439716312,5996,5923,98.78252168112074,98.47160649478059,99.04451051326076,98.78333333333333,0.22340425531914895
+PAIRED,suricata,6000,28200,0.16666666666666669,0.05673758865248227,5990,5915,98.74791318864774,98.43299417744394,99.01391550436122,98.75,0.21631205673758863
+PAIRED,zeek,6000,28200,0.0,0.0,6000,5925,98.75,98.43560169278565,99.01556104816117,98.75,0.15957446808510636
+PAIRED,clamav,6000,28200,0.0,0.0,6000,5925,98.75,98.43560169278565,99.01556104816117,98.75,0.15957446808510636
+PAIRED,any,6000,28200,0.23333333333333336,0.1347517730496454,5986,5913,98.78048780487805,98.46905724288683,99.04291232244476,98.78333333333333,0.2801418439716312
+{
+ "WthreeN": "4{,}908",
+ "WthreeNsrc": "3",
+ "WthreeFP": "146",
+ "WthreeFPR": "2.97",
+ "WthreeFPRCI": "2.52--3.49",
+ "WthreeAbst": "15",
+ "WthreeNclusters": "400",
+ "WthreeBoot": "1.12--6.58",
+ "WthreeWorst": "w3\\_commons/Sony\\_DSC-RX100",
+ "WthreeWorstFPR": "92.50",
+ "WthreeNArchive": "374",
+ "WthreeFPRArchive": "4.81",
+ "WthreeNCommons": "638",
+ "WthreeFPRCommons": "16.93",
+ "WthreeNGovdocs": "3{,}896",
+ "WthreeFPRGovdocs": "0.51",
+ "WthreeNGif": "350",
+ "WthreeFPRGif": "0.00",
+ "WthreeNJpeg": "1{,}609",
+ "WthreeFPRJpeg": "7.33",
+ "WthreeNMpFour": "225",
+ "WthreeFPRMpFour": "7.56",
+ "WthreeNPdf": "2{,}534",
+ "WthreeFPRPdf": "0.39",
+ "WthreeNPng": "41",
+ "WthreeFPRPng": "0.00",
+ "WthreeNTiff": "149",
+ "WthreeFPRTiff": "0.67",
+ "WthreePairN": "1{,}565",
+ "WthreeTPR": "99.04",
+ "WthreeTPRCI": "98.42--99.46",
+ "WthreeMiss": "0"
+}

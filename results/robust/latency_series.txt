@@ -1,0 +1,17 @@
+HCDS-v1
+HCDS-v2
+P3_gif_200mbps_w2_h50
+P3_gif_500mbps_w2_h50
+P3_gif_500mbps_w2_h50_r2
+P3_gif_500mbps_w2_h50_r3
+P3_gif_50mbps_w2_h50
+P5_gif_200mbps_w2_h50
+P5_gif_500mbps_w2_h50
+P5_gif_500mbps_w2_h50_r2
+P5_gif_500mbps_w2_h50_r3
+P5_gif_50mbps_w2_h50
+P5_none_200mbps_w2_h50
+objects_direct
+objects_proxy
+objects_proxy_block
+objects_proxy_hcds

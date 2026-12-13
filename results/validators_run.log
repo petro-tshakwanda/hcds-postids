@@ -1,0 +1,32 @@
+PDF qpdf 5578
+PDF jhove 5578
+TIFF tiffinfo 1377
+TIFF jhove 1377
+MP4 mp4box 1860
+HEIF mp4box 1639
+    tool format       cohort  label    n  flagged  strict  no_output      rate
+   jhove    PDF  BENIGN_CONF      0 4771       49     414          0  1.027038
+   jhove    PDF BENIGN_CONF2      0    7        0       1          0  0.000000
+   jhove    PDF       PAIRED      0  400        5      30          0  1.250000
+   jhove    PDF       PAIRED      1  400      203     214          0 50.750000
+   jhove   TIFF       ADAPT2      1  448       13      31          0  2.901786
+   jhove   TIFF BENIGN_CONF2      0   43       17      29          0 39.534884
+   jhove   TIFF      PAIRED2      0  443       17      29          0  3.837472
+   jhove   TIFF      PAIRED2      1  443       17      29          0  3.837472
+  mp4box   HEIF       ADAPT2      1  292      178     178          0 60.958904
+  mp4box   HEIF  BENIGN_CONF      0 1215        4       4          0  0.329218
+  mp4box   HEIF BENIGN_CONF2      0   44        2       2          0  4.545455
+  mp4box   HEIF      PAIRED2      0   44        2       2          0  4.545455
+  mp4box   HEIF      PAIRED2      1   44       43      43          0 97.727273
+  mp4box    MP4       ADAPT2      1  747      331     331          0 44.310576
+  mp4box    MP4 BENIGN_CONF2      0  171       33      33          0 19.298246
+  mp4box    MP4      PAIRED2      0  471       33      33          0  7.006369
+  mp4box    MP4      PAIRED2      1  471      469     469          0 99.575372
+    qpdf    PDF  BENIGN_CONF      0 4771      239     239          0  5.009432
+    qpdf    PDF BENIGN_CONF2      0    7        1       1          0 14.285714
+    qpdf    PDF       PAIRED      0  400       19      19          0  4.750000
+    qpdf    PDF       PAIRED      1  400      204     204          0 51.000000
+tiffinfo   TIFF       ADAPT2      1  448      311     311          0 69.419643
+tiffinfo   TIFF BENIGN_CONF2      0   43       34      34          0 79.069767
+tiffinfo   TIFF      PAIRED2      0  443       34      34          0  7.674944
+tiffinfo   TIFF      PAIRED2      1  443       34      34          0  7.674944

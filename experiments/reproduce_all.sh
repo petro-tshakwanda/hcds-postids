@@ -19,6 +19,15 @@
 #   wave2      second-wave corpora, freeze check, v2/v2.1c/v2.2/v2.2.1 confirmation,     ~30 min
 #              PAIRED2 and ADAPT2 cohorts and the v2.2 cost benchmark (E1b, E2b, E6b)
 #   tls        HTTPS transfers, Suricata/Zeek on TLS, decrypting proxy with HCD-S (E8)   ~10 min
+#   --- added in v2.3 (review) ---
+#   robust     per-source FPR, source bootstrap, LOSO, McNemar/Holm, latency CIs (results/robust) ~1 min
+#   limits     cost vs size up to 1 GiB, threshold sensitivity, overload queue, value of P5     ~40 min
+#   fuzz       mutation fuzzing of every parser, 10^6 inputs per format (results/fuzz)          ~1-2 h
+#   validators JHOVE, qpdf --check, MP4Box -info, tiffinfo on the TIFF/MP4/HEIF/PDF objects     ~30 min
+#   pdet       detectable appends (EICAR, PE stub): HCD-S + engines, recovery vs engine baseline ~20 min
+#   wave3      third wave from real producers (Govdocs1, Wikimedia Commons, Internet Archive)   ~1-2 h
+#              adjudicated with the FROZEN final policy v2.2.1; PAIRED3 appended pairs
+#   summary    engines-with-rules recovery per engine; third-wave summary (results/engines_full, benign_wave3)
 #   report     every table, figure and number of the article (manuscript/)            <1 min
 #   locks      write (or with VERIFY=1 check) the SHA-256 locks of every object       ~5 min
 set -euo pipefail
@@ -75,7 +84,7 @@ live)     log "E7 live cascade"
           for MB in 50 200 500; do for P in P3 P5; do
             python3 $E/40_live_cascade.py --cohort PAIRED --policy $P --mbps $MB --workers 2 --alert-rule gif
           done; done
-          for R in 2 3; do for P in P3 P5; do    # repetitions at the highest rate (article: 11 runs)
+          for R in $(seq 2 "${LIVE_REPS:-11}"); do for P in P3 P5; do    # repetitions at the highest rate (LIVE_REPS, default 11)
             python3 $E/40_live_cascade.py --cohort PAIRED --policy $P --mbps 500 --workers 2 --alert-rule gif --rep $R
           done; done
           python3 $E/40_live_cascade.py --cohort PAIRED --policy P5 --mbps 200 --workers 2 --alert-rule none ;;
@@ -93,7 +102,31 @@ wave2)    log "second wave (v2.2)"
           for C in PAIRED ADAPT TRUNC; do python3 $E/14_run_hcds.py --cohort $C --policies v2 v1 v21c v22 v221; done
           python3 $E/31_cost_bench.py --cohort PAIRED2 --policies v22 --tag _hcds_wave2 ;;
 tls)      log "E8 encrypted transport"; python3 $E/42_tls_proxy.py --panel 1000 ;;
+robust)   log "robust statistics"; python3 $E/37_robust_stats.py ;;
+limits)   log "limits"; python3 $E/38_limits.py scaling sensitivity queue p5 ;;
+fuzz)     log "fuzzing"; python3 $E/39_fuzz.py --per-format "${FUZZ_N:-1000000}" ;;
+validators) log "standard validators"; python3 $E/15b_validators.py ;;
+summary)  log "summaries of the network runs (engines with full rules, wave 3)"
+          python3 $E/53_summarize_laptop.py engines --data "$HCDS_DATA"
+          [[ -s results/benign_wave3/v221.csv ]] && python3 $E/53_summarize_laptop.py wave3 --data "$HCDS_DATA" || true ;;
+pdet)     log "detectable appends (PDET)"
+          python3 $E/18_make_detectable.py --cohort PDET
+          python3 $E/14_run_hcds.py --cohort PDET --policies v221
+          python3 $E/04_make_pcaps.py --cohort PDET
+          bash $E/12_run_engines.sh PDET
+          python3 $E/13_normalize_engines.py --cohort PDET
+          python3 $E/20_compose.py --cohort PDET ;;
+wave3)    log "third wave (frozen v2.2.1)"
+          python3 $E/36_locks.py --check-frozen v221               # refuses to run if the policy source changed
+          [[ -s manifests/corpora/wave3_plan.csv ]] || python3 $E/05c_fetch_wave3.py plan
+          python3 $E/05c_fetch_wave3.py fetch
+          HCDS_WAVE=3 python3 $E/06b_index_wave2.py
+          python3 $E/10_benign_scan.py --wave 3 --policies v221 v2
+          HCDS_WAVE=3 python3 $E/08b_wave2_cohorts.py
+          python3 $E/03_make_derivatives.py --cohort PAIRED3
+          python3 $E/14_run_hcds.py --cohort PAIRED3 --policies v221 v2 ;;
 report)   log report; python3 $E/50_report.py --out "${MANUSCRIPT:-$PWD/paper}"
+          python3 $E/50b_report_v23.py --out "${MANUSCRIPT:-$PWD/paper}"
           python3 $E/51_figures.py --out "${MANUSCRIPT:-$PWD/paper}/figs" ;;
 locks)    log locks;  if [[ "${VERIFY:-0}" == 1 ]]; then python3 $E/36_locks.py --verify; else python3 $E/36_locks.py; fi ;;
 *) echo "unknown stage $S"; exit 2 ;;

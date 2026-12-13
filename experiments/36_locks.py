@@ -22,7 +22,18 @@ COHORTS = ["PAIRED", "BG", "TRUNC", "ADAPT", "PAIRED2", "ADAPT2"]
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verify", action="store_true")
+    ap.add_argument("--check-frozen", metavar="POLICY",
+                    help="exit 1 unless src/hcds hashes to the frozen final-policy source in FROZEN.lock")
     a = ap.parse_args()
+    if a.check_frozen:
+        import hashlib, re
+        src = REPO / "src" / "hcds"
+        digest = hashlib.sha256(b"".join(p.read_bytes() for p in sorted(src.glob("*.py")))).hexdigest()
+        m = re.search(r"^source_sha256_final:\s*(\w+)", (MAN / "FROZEN.lock").read_text(), re.M)
+        if not m or m.group(1) != digest:
+            raise SystemExit(f"policy source {digest[:16]} differs from the frozen final source "
+                             f"{m.group(1)[:16] if m else 'NONE'}: wave-3 confirmation refused")
+        print(f"frozen final policy {a.check_frozen}: source {digest[:16]} OK"); return
     (MAN / "derivatives").mkdir(parents=True, exist_ok=True)
     bad = 0
     for c in COHORTS:

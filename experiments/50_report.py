@@ -532,7 +532,7 @@ def w2():
     table("tab_wave2_paired", ["Policy", "Format", "Pairs", "TPR \\% [95\\% CI]", "FN", "Abst.", "FPR \\%", "PCR \\%"], rows,
           "Paired A1-APPEND Evaluation on Second-Wave Carriers (PAIRED2)", "tab:wave2paired", "@{}llrlrrrr@{}", wide=True,
           note="\\textsuperscript{c}Post hoc candidate: v2.2 with truncation abstention restricted to registered box "
-               "types, defined after the PAIRED2 results of v2.2 were seen (Section~\\ref{subsec:wave2}).")
+               "types, defined after the PAIRED2 results of v2.2 were seen (Section~\\ref{subsec:final}).")
     # ---- ADAPT2
     names = {"A2_BMFF_ZERO_PAD": "A2 zero-filled \\texttt{free} box code", "A2_TIFF_ZERO_PAD": "A2 TIFF zero-padding code",
              "A5_SEFD_CODE": "A5 bounded SEF record code", "A5_SEFD_FREE": "A5 SEF record outside the grammar",
@@ -594,7 +594,7 @@ def w2():
           "@{}llrrr@{}",
           note="An unconstrained suffix of length $L$ carries $8L$ bits ($8.4\\times10^6$ at 1~MiB). Certified "
                "containers (Motion Photo video, PDF incremental updates, referenced ISO-BMFF items, TIFF tag values) "
-               "are not capacity-bounded and are listed in Section~\\ref{sec:security}.")
+               "are not capacity-bounded and are listed in Appendix~\\ref{app:formal}.")
 
 
 # ----------------------------------------------------------------------------- E8 encrypted transport

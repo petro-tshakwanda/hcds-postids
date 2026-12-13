@@ -21,7 +21,7 @@ from pathlib import Path
 from common import EXT, ROOT, read_csv, write_csv
 
 CT = {"JPEG": "image/jpeg", "PNG": "image/png", "GIF": "image/gif", "WEBP": "image/webp",
-      "HEIF": "image/heic", "PDF": "application/pdf"}
+      "HEIF": "image/heic", "PDF": "application/pdf", "TIFF": "image/tiff", "MP4": "video/mp4"}
 SERVER = "192.0.2.10"
 MSS = 1460
 ETH = bytes.fromhex("020000000002" "020000000001" "0800")
